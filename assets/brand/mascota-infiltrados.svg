@@ -1,0 +1,58 @@
+<svg width="230" height="230" viewBox="0 0 230 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="stickerOutline" x="-15%" y="-15%" width="130%" height="130%">
+      <feMorphology in="SourceAlpha" result="DILATED" operator="dilate" radius="4.5"/>
+      <feFlood flood-color="#F4F1EA" flood-opacity="1" result="FLOOD"/>
+      <feComposite in="FLOOD" in2="DILATED" operator="in" result="OUTLINE"/>
+      <feMerge>
+        <feMergeNode in="OUTLINE"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <ellipse cx="96" cy="216" rx="46" ry="7" fill="rgba(0,0,0,0.45)"/>
+  <g filter="url(#stickerOutline)">
+    <line x1="96" y1="34" x2="96" y2="18" stroke="#181B24" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="96" cy="14" r="7" fill="#FF4D1C" stroke="#181B24" stroke-width="3"/>
+    <path d="M81 10 C77 14, 77 19, 81 23" stroke="#FF4D1C" stroke-width="3" stroke-linecap="round"/>
+    <path d="M111 10 C115 14, 115 19, 111 23" stroke="#FF4D1C" stroke-width="3" stroke-linecap="round"/>
+    <path d="M78 164 L75 196" stroke="#181B24" stroke-width="10" stroke-linecap="round"/>
+    <path d="M114 164 L117 196" stroke="#181B24" stroke-width="10" stroke-linecap="round"/>
+    <path d="M58 197 C58 191, 68 189, 82 191 L84 202 C84 205, 81 206, 77 206 L61 206 C58 206, 58 202, 58 197 Z" fill="#F4F1EA" stroke="#181B24" stroke-width="3.5"/>
+    <line x1="60" y1="202" x2="82" y2="202" stroke="#FF4D1C" stroke-width="2.5"/>
+    <path d="M108 191 C122 189, 134 191, 134 197 C134 202, 134 206, 131 206 L113 206 C109 206, 108 205, 108 202 Z" fill="#F4F1EA" stroke="#181B24" stroke-width="3.5"/>
+    <line x1="110" y1="202" x2="132" y2="202" stroke="#FF4D1C" stroke-width="2.5"/>
+    <path d="M50 116 C30 120, 26 138, 38 148" stroke="#181B24" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="38" cy="148" r="8" fill="#F4F1EA" stroke="#181B24" stroke-width="3.5"/>
+    <rect x="48" y="54" width="96" height="114" rx="22" fill="#181C26" stroke="#0A0B0E" stroke-width="4"/>
+    <rect x="54" y="60" width="84" height="102" rx="16" fill="#202634" stroke="rgba(244,241,234,0.16)" stroke-width="1.5"/>
+    <path d="M48 134 L76 154 L96 140 L116 154 L144 134 L144 148 C144 160, 134 168, 122 168 L70 168 C58 168, 48 160, 48 148 Z" fill="#E8E3D8" stroke="#0A0B0E" stroke-width="3.5" stroke-linejoin="round"/>
+    <polygon points="96,142 90,158 96,165 102,158" fill="#FF4D1C" stroke="#0A0B0E" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M62 56 C64 36, 75 30, 96 32 C117 30, 128 36, 130 56 Z" fill="#12141B" stroke="#0A0B0E" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M63 50 Q96 47 129 50 L130 56 Q96 53 62 56 Z" fill="#FF4D1C"/>
+    <path d="M38 56 Q96 48 154 58 Q96 63 38 56 Z" fill="#12141B" stroke="#0A0B0E" stroke-width="3.5" stroke-linejoin="round"/>
+    <rect x="61" y="72" width="70" height="52" rx="13" fill="#0B0D12" stroke="#2F3748" stroke-width="2.5"/>
+    <ellipse cx="81" cy="96" rx="10" ry="12" fill="#F4F1EA"/>
+    <circle cx="84" cy="96" r="5" fill="#0A0B0E"/>
+    <circle cx="86" cy="93" r="1.8" fill="#FFFFFF"/>
+    <ellipse cx="111" cy="96" rx="10" ry="12" fill="#F4F1EA"/>
+    <circle cx="114" cy="96" r="5" fill="#0A0B0E"/>
+    <circle cx="116" cy="93" r="1.8" fill="#FFFFFF"/>
+    <path d="M72 82 Q81 79 89 82" stroke="#FF6E47" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M103 80 Q111 77 120 82" stroke="#FF6E47" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M89 113 Q97 118 106 112" stroke="#F4F1EA" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M142 116 C160 116, 174 108, 176 96" stroke="#181B24" stroke-width="10" stroke-linecap="round"/>
+    <line x1="176" y1="96" x2="191" y2="120" stroke="#FF4D1C" stroke-width="8" stroke-linecap="round"/>
+    <line x1="176" y1="96" x2="191" y2="120" stroke="#0A0B0E" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="176" cy="99" r="8" fill="#F4F1EA" stroke="#181B24" stroke-width="3.5"/>
+    <circle cx="168" cy="75" r="24" fill="rgba(34,197,94,0.18)" stroke="#F4F1EA" stroke-width="5.5"/>
+    <circle cx="168" cy="75" r="24" fill="none" stroke="#181B24" stroke-width="2"/>
+    <circle cx="168" cy="75" r="12" stroke="#4ADE80" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="168" y1="57" x2="168" y2="65" stroke="#4ADE80" stroke-width="2"/>
+    <line x1="168" y1="85" x2="168" y2="93" stroke="#4ADE80" stroke-width="2"/>
+    <line x1="150" y1="75" x2="158" y2="75" stroke="#4ADE80" stroke-width="2"/>
+    <line x1="178" y1="75" x2="186" y2="75" stroke="#4ADE80" stroke-width="2"/>
+    <circle cx="168" cy="75" r="3.5" fill="#FF4D1C"/>
+    <path d="M155 65 C158 59, 165 56, 171 57" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>
