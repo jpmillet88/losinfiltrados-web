@@ -3400,7 +3400,7 @@
             </div>
 
             <button type="submit" class="btn btn-primary" style="width:100%;">
-              Preparar mi Expediente Gratis por WhatsApp →
+              Enviar y abrir WhatsApp →
             </button>
             <p class="form-note">Sin tarjeta de crédito · Cero accesos a tus cuentas · Respuesta directa por WhatsApp</p>
           </form>
@@ -3999,11 +3999,20 @@
           '  3) ' + data.rivals[2]
         ].join('\n');
 
+        const waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(latestSummaryText);
         confirmPreview.textContent = latestSummaryText;
-        waLaunchBtn.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(latestSummaryText);
+        waLaunchBtn.href = waUrl;
 
         demoForm.style.display = 'none';
         confirmBox.classList.add('is-visible');
+
+        // 1-click direct launch to WhatsApp (zero extra click friction)
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        if (isMobile) {
+          window.location.href = waUrl;
+        } else {
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
       });
 
       copyBriefBtn.addEventListener('click', () => {
