@@ -1,0 +1,2923 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOS INFILTRADOS — Inteligencia Competitiva de Pauta · Cada Lunes 7 AM</title>
+  <meta name="description" content="Auditamos Meta Ads Library, Google Search (MXN) y lanzamientos públicos de tus 5 rivales exactos. Recibe en tu WhatsApp un expediente editorial de 4 páginas, audio de 3 min y 5 guiones cada lunes a las 7 AM." />
+  <meta property="og:title" content="LOS INFILTRADOS — Espía lo que sí le vende a tu competencia" />
+  <meta property="og:description" content="Expediente editorial de 4 páginas, audio de 3 minutos y 5 guiones listos cada lunes a las 7 AM en tu WhatsApp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://losinfiltrados.com" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <style>
+    /* ==========================================================================
+       TYPOGRAPHY (LOCAL SELF-HOSTED — ZERO EXTERNAL CDN DEPENDENCIES)
+       ========================================================================== */
+    @font-face {
+      font-family: 'Aeonik';
+      src: url('./assets/fonts/Aeonik-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Aeonik';
+      src: url('./assets/fonts/Aeonik-Medium.ttf') format('truetype');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Aeonik';
+      src: url('./assets/fonts/Aeonik-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Aeonik';
+      src: url('./assets/fonts/Aeonik-Black.ttf') format('truetype');
+      font-weight: 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Space Grotesk';
+      src: url('./assets/fonts/SpaceGrotesk-Medium.otf') format('opentype');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Space Grotesk';
+      src: url('./assets/fonts/SpaceGrotesk-Bold.otf') format('opentype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ==========================================================================
+       DESIGN TOKENS — SWISS EDITORIAL × BLOOMBERG × LINEAR
+       ========================================================================== */
+    :root {
+      --paper: #F4F1EA;
+      --paper-2: #EAE5DA;
+      --paper-card: #FAF8F4;
+      --obsidian: #0A0B0E;
+      --obsidian-2: #12141A;
+      --obsidian-3: #1B1E27;
+      --ink: #0E1015;
+      --ink-soft: #3B404B;
+      --muted: #6C727F;
+      --muted-dark: rgba(244, 241, 234, 0.62);
+      --soft-dark: rgba(244, 241, 234, 0.78);
+      --rule: rgba(14, 16, 21, 0.16);
+      --rule-strong: #0E1015;
+      --rule-dark: rgba(244, 241, 234, 0.14);
+      --rule-dark-strong: rgba(244, 241, 234, 0.28);
+      --signal: #FF4D1C;
+      --signal-hover: #E63E10;
+      --signal-deep: #D9360C;
+      --signal-tint: #FDE5DC;
+      --green: #15803D;
+      --green-bright: #22C55E;
+      --green-soft: #4ADE80;
+      --green-tint: #DCFCE7;
+      --radius-sm: 4px;
+      --radius: 6px;
+      --container: 1200px;
+      --gutter: 24px;
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+      background: var(--obsidian);
+      color: var(--ink);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body {
+      font-family: 'Aeonik', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    .mono {
+      font-family: 'Space Grotesk', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .eyebrow {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--signal-deep);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      line-height: 1.38;
+    }
+    .eyebrow--dark {
+      color: var(--signal);
+    }
+    .section-title {
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+      font-weight: 900;
+      letter-spacing: -0.032em;
+      line-height: 1.06;
+      color: var(--ink);
+      margin-top: 10px;
+    }
+    .section-title--light {
+      color: var(--paper);
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+      max-width: 640px;
+      margin-top: 14px;
+    }
+    .section-sub--light {
+      color: var(--soft-dark);
+    }
+
+    /* ==========================================================================
+       BUTTONS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'Aeonik', sans-serif;
+      font-weight: 700;
+      font-size: 0.94rem;
+      letter-spacing: -0.01em;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-primary {
+      background: var(--signal);
+      color: #FFFFFF;
+      border: 1px solid var(--signal);
+    }
+    .btn-primary:hover {
+      background: var(--signal-hover);
+      border-color: var(--signal-hover);
+    }
+    .btn-secondary-dark {
+      background: transparent;
+      color: var(--paper);
+      border: 1px solid var(--rule-dark-strong);
+    }
+    .btn-secondary-dark:hover {
+      border-color: var(--paper);
+      background: rgba(244, 241, 234, 0.06);
+    }
+    .btn-dark {
+      background: var(--obsidian);
+      color: var(--paper);
+      border: 1px solid var(--obsidian);
+    }
+    .btn-dark:hover {
+      background: var(--obsidian-3);
+      border-color: var(--obsidian-3);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--rule-strong);
+    }
+    .btn-outline:hover {
+      background: var(--obsidian);
+      color: var(--paper);
+    }
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 0.84rem;
+    }
+
+    /* ==========================================================================
+       BRAND LOCKUP
+       ========================================================================== */
+    .brand-lock {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-txt {
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: 0.045em;
+      color: var(--paper);
+      line-height: 1;
+    }
+    .brand-pill {
+      background: var(--signal);
+      color: #FFFFFF;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 3px;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+    }
+
+    /* ==========================================================================
+       STICKY EDITORIAL NAVIGATION
+       ========================================================================== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(10, 11, 14, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule-dark);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 24px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-link {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.72);
+      transition: color 0.15s ease;
+    }
+    .nav-link:hover {
+      color: var(--paper);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--rule-dark-strong);
+      border-radius: var(--radius-sm);
+      color: var(--paper);
+    }
+    .nav-mobile {
+      display: none;
+      background: var(--obsidian);
+      border-bottom: 1px solid var(--rule-dark);
+      padding: 16px var(--gutter) 22px;
+    }
+    .nav-mobile.is-open {
+      display: block;
+    }
+    .nav-mobile-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .nav-mobile-list .nav-link {
+      font-size: 0.85rem;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    /* ==========================================================================
+       HERO — OBSIDIAN EDITORIAL BAND + ARCHITECTURAL GRID + SIGNAL RULE
+       ========================================================================== */
+    .hero {
+      position: relative;
+      background-color: var(--obsidian);
+      color: var(--paper);
+      border-bottom: 3px solid var(--signal);
+      overflow: hidden;
+      background-image:
+        linear-gradient(to right, rgba(244, 241, 234, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 241, 234, 0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .hero-inner {
+      padding-top: 68px;
+      padding-bottom: 76px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 52px;
+      align-items: center;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--signal);
+      display: inline-block;
+      box-shadow: 0 0 0 3px rgba(255, 77, 28, 0.25);
+      flex-shrink: 0;
+    }
+    .hero-h1 {
+      font-size: clamp(2.35rem, 4.4vw, 3.65rem);
+      font-weight: 900;
+      letter-spacing: -0.036em;
+      line-height: 1.03;
+      color: var(--paper);
+      margin-top: 18px;
+    }
+    .hero-h1 .accent-em {
+      color: var(--signal);
+    }
+    .hero-sub {
+      margin-top: 22px;
+      font-size: 1.08rem;
+      line-height: 1.56;
+      color: var(--soft-dark);
+      max-width: 570px;
+    }
+    .hero-ctas {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hero-proof-bar {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule-dark);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted-dark);
+    }
+    .hero-proof-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .hero-proof-item svg {
+      color: var(--green-soft);
+      flex-shrink: 0;
+    }
+
+    /* LIVE SIGNAL CARD (HERO RIGHT) */
+    .signal-card {
+      background: var(--obsidian-2);
+      border: 1px solid var(--rule-dark-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .sc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--rule-dark);
+      background: rgba(244, 241, 234, 0.02);
+    }
+    .sc-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--soft-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sc-mode-tabs {
+      display: inline-flex;
+      border: 1px solid var(--rule-dark);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .sc-mode-btn {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      color: var(--muted-dark);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .sc-mode-btn.is-active {
+      background: var(--paper);
+      color: var(--obsidian);
+    }
+    .sc-body {
+      padding: 18px;
+    }
+    .sc-panel {
+      display: none;
+    }
+    .sc-panel.is-active {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sc-row {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--rule-dark);
+      background: rgba(10, 11, 14, 0.55);
+    }
+    .sc-row--proven {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(21, 128, 61, 0.09);
+    }
+    .sc-row--unproven {
+      border-color: rgba(255, 77, 28, 0.32);
+    }
+    .sc-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .sc-badge {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sc-badge--warn {
+      background: rgba(255, 77, 28, 0.18);
+      color: #FF7852;
+      border: 1px solid rgba(255, 77, 28, 0.35);
+    }
+    .sc-badge--green {
+      background: rgba(34, 197, 94, 0.18);
+      color: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+    .sc-meta {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted-dark);
+    }
+    .sc-metric-line {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sc-big-num {
+      font-size: 2.05rem;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--paper);
+    }
+    .sc-big-num--sig { color: #FF6E47; }
+    .sc-big-num--grn { color: var(--green-soft); }
+    .sc-metric-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--paper);
+    }
+    .sc-quote {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-left: 2.5px solid var(--green-bright);
+      background: rgba(10, 11, 14, 0.5);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--paper);
+      letter-spacing: -0.01em;
+    }
+    .sc-note {
+      margin-top: 9px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--muted-dark);
+    }
+    .sc-bar-track {
+      margin-top: 11px;
+      height: 7px;
+      width: 100%;
+      background: rgba(244, 241, 234, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+      display: flex;
+    }
+    .sc-bar-fill-sig {
+      background: var(--signal);
+      height: 100%;
+    }
+    .sc-bar-fill-grn {
+      background: var(--green-bright);
+      height: 100%;
+    }
+    .hero-inner > *,
+    .thesis-grid > *,
+    .viewer-layout > *,
+    .companion-grid > *,
+    .buyers-grid > *,
+    .pricing-grid > *,
+    .demo-grid > * {
+      min-width: 0;
+    }
+    .sc-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--rule-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted-dark);
+      background: rgba(244, 241, 234, 0.02);
+    }
+    .sc-footer strong {
+      color: var(--paper);
+    }
+
+    /* ==========================================================================
+       SECTION SPACING & EDITORIAL DIVIDERS
+       ========================================================================== */
+    .section {
+      padding: 88px 0;
+    }
+    .section--tight {
+      padding: 72px 0;
+    }
+    .section--paper-alt {
+      background: var(--paper-2);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .section--obsidian {
+      background: var(--obsidian);
+      color: var(--paper);
+      border-top: 3px solid var(--signal);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 28px;
+      margin-bottom: 44px;
+      padding-bottom: 22px;
+      border-bottom: 1.5px solid var(--rule-strong);
+    }
+    .section-head--dark {
+      border-bottom-color: var(--rule-dark-strong);
+    }
+    .section-head-meta {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       SECTION 1: THESIS STRIP (01 / 02 / 03)
+       ========================================================================== */
+    .thesis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+    }
+    .thesis-col {
+      border-top: 2px solid var(--rule-strong);
+      padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+    }
+    .thesis-num-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .thesis-num {
+      font-size: 2.35rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--signal-deep);
+      font-variant-numeric: tabular-nums;
+    }
+    .thesis-tag {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 3px;
+      background: rgba(14, 16, 21, 0.08);
+      color: var(--ink);
+    }
+    .thesis-tag--pro {
+      background: var(--obsidian);
+      color: var(--paper);
+    }
+    .thesis-title {
+      font-size: 1.28rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .thesis-body {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      line-height: 1.56;
+    }
+    .thesis-body strong {
+      color: var(--ink);
+    }
+    .thesis-stat {
+      margin-top: auto;
+      padding-top: 16px;
+      margin-top: 20px;
+      border-top: 1px solid var(--rule);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    /* ==========================================================================
+       SECTION 2: INTERACTIVE 4-PAGE EXPEDIENTE VIEWER + AUDIO & SCRIPTS
+       ========================================================================== */
+    .viewer-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .viewer-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .viewer-tab {
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--rule);
+      border-left: 3px solid transparent;
+      background: var(--paper-card);
+      transition: all 0.15s ease;
+    }
+    .viewer-tab:hover {
+      border-color: var(--rule-strong);
+      border-left-color: var(--rule-strong);
+    }
+    .viewer-tab.is-active {
+      background: var(--obsidian);
+      color: var(--paper);
+      border-color: var(--obsidian);
+      border-left: 3px solid var(--signal);
+    }
+    .vt-kicker {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--signal-deep);
+      margin-bottom: 4px;
+    }
+    .viewer-tab.is-active .vt-kicker {
+      color: var(--signal);
+    }
+    .vt-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .vt-desc {
+      font-size: 0.84rem;
+      line-height: 1.44;
+      color: var(--ink-soft);
+    }
+    .viewer-tab.is-active .vt-desc {
+      color: var(--muted-dark);
+    }
+
+    .viewer-bezel {
+      background: var(--obsidian);
+      border-radius: var(--radius);
+      border: 1px solid #262A35;
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(10, 11, 14, 0.16);
+    }
+    .bezel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--obsidian-2);
+      border-bottom: 1px solid var(--rule-dark);
+    }
+    .bezel-file {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--soft-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bezel-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bezel-btn {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--paper);
+      border: 1px solid var(--rule-dark-strong);
+      border-radius: 3px;
+      padding: 5px 10px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bezel-btn:hover {
+      background: rgba(244, 241, 234, 0.08);
+      border-color: var(--paper);
+    }
+    .bezel-stage {
+      padding: 20px;
+      background: #0F1116;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .bezel-img-wrap {
+      width: 100%;
+      max-width: 680px;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid rgba(244, 241, 234, 0.12);
+      cursor: zoom-in;
+      background: var(--paper);
+    }
+    .bezel-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .bezel-caption {
+      padding: 14px 18px;
+      background: var(--obsidian-2);
+      border-top: 1px solid var(--rule-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .bezel-caption-txt {
+      font-size: 0.84rem;
+      color: var(--soft-dark);
+    }
+    .bezel-caption-txt strong {
+      color: var(--paper);
+    }
+    .bezel-page-count {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--signal);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* COMPANION DELIVERY: AUDIO 3 MIN + 5 SCRIPTS */
+    .companion-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .audio-card {
+      background: var(--obsidian);
+      color: var(--paper);
+      border-radius: var(--radius);
+      padding: 28px;
+      border-top: 3px solid var(--signal);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .audio-kicker {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .audio-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      margin-top: 8px;
+    }
+    .audio-desc {
+      font-size: 0.92rem;
+      color: var(--muted-dark);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+    .wa-player {
+      background: var(--obsidian-2);
+      border: 1px solid var(--rule-dark-strong);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .wa-play-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--signal);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .wa-play-btn:hover {
+      background: var(--signal-hover);
+    }
+    .wa-play-btn:active {
+      transform: scale(0.96);
+    }
+    .wa-track-col {
+      flex: 1;
+      min-width: 0;
+    }
+    .wa-track-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--soft-dark);
+    }
+    .wa-wave {
+      position: relative;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .wa-bar {
+      flex: 1;
+      border-radius: 2px;
+      background: rgba(244, 241, 234, 0.2);
+      transition: background-color 0.12s ease;
+    }
+    .wa-bar.is-played {
+      background: var(--signal);
+    }
+
+    .scripts-card {
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--obsidian);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .scripts-list {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+    .script-mini {
+      display: grid;
+      grid-template-columns: 34px 1fr auto;
+      gap: 12px;
+      align-items: baseline;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.88rem;
+    }
+    .script-mini:first-child {
+      border-top: 1px solid var(--rule);
+    }
+    .script-mini-idx {
+      font-family: 'Aeonik', sans-serif;
+      font-weight: 900;
+      font-size: 0.96rem;
+      color: var(--signal-deep);
+      font-variant-numeric: tabular-nums;
+    }
+    .script-mini-name {
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .script-mini-sub {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+    .script-mini-tag {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 3px;
+      background: rgba(14, 16, 21, 0.08);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       SECTION 3: TWO BUYERS SPLIT (DUEÑO VS DIRECTOR MKT)
+       ========================================================================== */
+    .buyers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 2px solid var(--rule-strong);
+      border-bottom: 1.5px solid var(--rule-strong);
+    }
+    .buyer-col {
+      padding: 36px 40px 36px 0;
+    }
+    .buyer-col:last-child {
+      padding: 36px 0 36px 40px;
+      border-left: 1px solid var(--rule);
+    }
+    .buyer-role {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--signal-deep);
+      margin-bottom: 10px;
+    }
+    .buyer-h3 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .buyer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .buyer-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+    .buyer-list li strong {
+      color: var(--ink);
+    }
+    .bullet-mark {
+      width: 18px;
+      height: 18px;
+      border-radius: 2px;
+      background: var(--obsidian);
+      color: var(--paper);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .bullet-mark--sig {
+      background: var(--signal);
+    }
+
+    /* ==========================================================================
+       SECTION 4: TRANSPARENT PRICING
+       ========================================================================== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .plan-card {
+      background: var(--paper-card);
+      border: 1.5px solid var(--rule-strong);
+      border-radius: var(--radius);
+      padding: 30px 28px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .plan-card--featured {
+      background: var(--obsidian);
+      color: var(--paper);
+      border-color: var(--obsidian);
+      border-top: 4px solid var(--signal);
+      box-shadow: 0 22px 44px rgba(10, 11, 14, 0.18);
+    }
+    .plan-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .plan-name {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .plan-badge {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 3px;
+      background: var(--signal);
+      color: #FFFFFF;
+    }
+    .plan-badge--muted {
+      background: rgba(14, 16, 21, 0.08);
+      color: var(--ink-soft);
+    }
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin: 6px 0 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .plan-price {
+      font-size: 2.75rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .plan-unit {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .plan-card--featured .plan-unit {
+      color: var(--muted-dark);
+    }
+    .plan-desc {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      line-height: 1.48;
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .plan-card--featured .plan-desc {
+      color: var(--soft-dark);
+      border-bottom-color: var(--rule-dark);
+    }
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 28px;
+      flex: 1;
+    }
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      line-height: 1.42;
+    }
+    .plan-features svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--green);
+    }
+    .plan-card--featured .plan-features svg {
+      color: var(--green-soft);
+    }
+    .plan-cta {
+      width: 100%;
+    }
+    .pricing-footnote {
+      margin-top: 24px;
+      text-align: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       SECTION 5: INTERACTIVE DEMO REQUEST FORM (OBSIDIAN BAND)
+       ========================================================================== */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 52px;
+      align-items: start;
+    }
+    .demo-steps {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--rule-dark);
+    }
+    .demo-step {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 14px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+    .demo-step-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--signal);
+    }
+    .demo-step h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--paper);
+      margin-bottom: 4px;
+    }
+    .demo-step p {
+      font-size: 0.88rem;
+      color: var(--muted-dark);
+      line-height: 1.48;
+    }
+
+    .form-card {
+      background: var(--obsidian-2);
+      border: 1px solid var(--rule-dark-strong);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .field label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--soft-dark);
+    }
+    .field input, .field select {
+      background: var(--obsidian);
+      border: 1px solid var(--rule-dark-strong);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 0.94rem;
+      color: var(--paper);
+      transition: border-color 0.15s ease;
+      width: 100%;
+    }
+    .field input::placeholder {
+      color: rgba(244, 241, 234, 0.34);
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--signal);
+    }
+    .field.has-error input {
+      border-color: #FF6E47;
+    }
+    .field-error {
+      font-size: 0.76rem;
+      color: #FF7852;
+      display: none;
+    }
+    .field.has-error .field-error {
+      display: block;
+    }
+    .rivals-group {
+      margin-top: 6px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule-dark);
+      margin-bottom: 20px;
+    }
+    .rivals-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--signal);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .rivals-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .form-note {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted-dark);
+      text-align: center;
+    }
+
+    /* CONFIRMATION STATE */
+    .confirm-box {
+      display: none;
+    }
+    .confirm-box.is-visible {
+      display: block;
+    }
+    .confirm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 3px;
+      background: rgba(34, 197, 94, 0.16);
+      color: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      margin-bottom: 16px;
+    }
+    .confirm-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--paper);
+      margin-bottom: 10px;
+    }
+    .confirm-sub {
+      font-size: 0.92rem;
+      color: var(--soft-dark);
+      margin-bottom: 18px;
+    }
+    .confirm-preview {
+      background: var(--obsidian);
+      border: 1px solid var(--rule-dark);
+      border-left: 3px solid var(--signal);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      line-height: 1.58;
+      color: var(--soft-dark);
+      white-space: pre-wrap;
+      margin-bottom: 20px;
+    }
+    .confirm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .confirm-edit {
+      margin-top: 14px;
+      display: inline-block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted-dark);
+      text-decoration: underline;
+    }
+    .confirm-edit:hover {
+      color: var(--paper);
+    }
+
+    /* ==========================================================================
+       SECTION 6: HIGH-TRUST FAQ
+       ========================================================================== */
+    .faq-list {
+      border-top: 2px solid var(--rule-strong);
+      max-width: 880px;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--rule);
+    }
+    .faq-item:last-child {
+      border-bottom: 1.5px solid var(--rule-strong);
+    }
+    .faq-btn {
+      width: 100%;
+      text-align: left;
+      padding: 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .faq-btn:hover {
+      color: var(--signal-deep);
+    }
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .faq-item.is-open .faq-icon {
+      background: var(--obsidian);
+      color: var(--paper);
+    }
+    .faq-answer {
+      display: none;
+      padding: 0 42px 22px 0;
+      font-size: 0.96rem;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+    .faq-item.is-open .faq-answer {
+      display: block;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .footer {
+      background: var(--obsidian);
+      color: var(--paper);
+      padding: 52px 0 42px;
+      border-top: 1px solid var(--rule-dark);
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--rule-dark);
+      flex-wrap: wrap;
+    }
+    .footer-tagline {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: var(--muted-dark);
+      max-width: 400px;
+    }
+    .footer-domain {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--paper);
+      letter-spacing: -0.01em;
+    }
+    .footer-nav {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted-dark);
+    }
+
+    /* ==========================================================================
+       LIGHTBOX MODAL FOR FULL-SIZE EXPEDIENTE INSPECTION
+       ========================================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(10, 11, 14, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.is-open {
+      display: flex;
+    }
+    .lightbox-inner {
+      position: relative;
+      max-width: 900px;
+      max-height: 92vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .lightbox-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      color: var(--paper);
+    }
+    .lightbox-img {
+      max-height: calc(92vh - 54px);
+      width: auto;
+      max-width: 100%;
+      border-radius: 4px;
+      border: 1px solid var(--rule-dark-strong);
+      object-fit: contain;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (TABLET ≤ 1024px & MOBILE ≤ 768px)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 38px;
+        padding-top: 52px;
+        padding-bottom: 60px;
+      }
+      .viewer-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .viewer-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .pricing-grid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 560px;
+      }
+      .demo-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 36px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --gutter: 18px;
+      }
+      .btn {
+        white-space: normal;
+        text-align: center;
+      }
+      .nav-links, .nav-actions .btn {
+        display: none;
+      }
+      .nav-toggle {
+        display: inline-flex;
+      }
+      .section {
+        padding: 64px 0;
+      }
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 32px;
+      }
+      .section-head-meta {
+        text-align: left;
+      }
+      .hero-inner {
+        padding-top: 38px;
+        padding-bottom: 48px;
+      }
+      .hero-ctas {
+        flex-direction: column;
+      }
+      .hero-ctas .btn {
+        width: 100%;
+      }
+      .sc-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .sc-row-top {
+        flex-wrap: wrap;
+      }
+      .thesis-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+      .viewer-sidebar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .bezel-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .bezel-controls {
+        flex-wrap: wrap;
+      }
+      .bezel-stage {
+        padding: 12px;
+      }
+      .companion-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .audio-card, .scripts-card {
+        padding: 22px 18px;
+      }
+      .script-mini {
+        grid-template-columns: 28px minmax(0, 1fr);
+      }
+      .script-mini-tag {
+        grid-column: 2;
+        justify-self: start;
+        margin-top: 4px;
+      }
+      .buyers-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .buyer-col {
+        padding: 28px 0;
+      }
+      .buyer-col:last-child {
+        padding: 28px 0;
+        border-left: none;
+        border-top: 1px solid var(--rule);
+      }
+      .form-card {
+        padding: 22px 18px;
+      }
+      .form-grid-2, .rivals-inputs {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .confirm-actions {
+        flex-direction: column;
+      }
+      .confirm-actions .btn {
+        width: 100%;
+      }
+      .faq-btn {
+        font-size: 1rem;
+      }
+      .faq-answer {
+        padding-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY EDITORIAL NAVIGATION
+       ======================================================================== -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand-lock" aria-label="Los Infiltrados — Inicio">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="12" stroke="#F4F1EA" stroke-width="4.5"/>
+          <circle cx="32" cy="32" r="15" stroke="#F4F1EA" stroke-width="3.2" stroke-dasharray="6 5"/>
+          <line x1="32" y1="8" x2="32" y2="20" stroke="#F4F1EA" stroke-width="3.2"/>
+          <line x1="32" y1="44" x2="32" y2="56" stroke="#F4F1EA" stroke-width="3.2"/>
+          <line x1="8" y1="32" x2="20" y2="32" stroke="#F4F1EA" stroke-width="3.2"/>
+          <line x1="44" y1="32" x2="56" y2="32" stroke="#F4F1EA" stroke-width="3.2"/>
+          <circle cx="32" cy="32" r="6.5" fill="#FF4D1C"/>
+        </svg>
+        <span class="brand-txt">LOS INFILTRADOS</span>
+        <span class="brand-pill">.ai</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a class="nav-link" href="#como-funciona">Cómo funciona</a>
+        <a class="nav-link" href="#expediente">Ver Expediente</a>
+        <a class="nav-link" href="#planes">Planes</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="#demo-gratis">Pedir Demo Gratis</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="7" x2="21" y2="7"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="17" x2="21" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-mobile" id="navMobile">
+      <div class="nav-mobile-list">
+        <a class="nav-link" href="#como-funciona">Cómo funciona</a>
+        <a class="nav-link" href="#expediente">Ver Expediente</a>
+        <a class="nav-link" href="#planes">Planes</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+      </div>
+      <a class="btn btn-primary" style="width:100%;" href="#demo-gratis">Pedir Demo Gratis</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ======================================================================
+         HERO — OBSIDIAN EDITORIAL BAND
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <div class="eyebrow eyebrow--dark">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>INTELIGENCIA COMPETITIVA EN PILOTO AUTOMÁTICO · LUNES 07:00 AM</span>
+          </div>
+
+          <h1 class="hero-h1">
+            Espía lo que sí le vende a tu competencia — <span class="accent-em">cada lunes a las 7 AM.</span>
+          </h1>
+
+          <p class="hero-sub">
+            Auditamos Meta Ads Library, Google Search (MXN) y lanzamientos públicos de tus 5 rivales exactos. Recibes en tu WhatsApp un expediente editorial de 4 páginas, un audio de 3 minutos y 5 guiones listos para tu junta de las 9 AM.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#demo-gratis" class="btn btn-primary">Pedir mi Expediente Gratis (3 rivales)</a>
+            <a href="#expediente" class="btn btn-secondary-dark">Ver ejemplo real (4 págs)</a>
+          </div>
+
+          <div class="hero-proof-bar">
+            <span class="hero-proof-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              100% fuentes públicas oficiales
+            </span>
+            <span class="hero-proof-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Cero accesos a tus cuentas
+            </span>
+            <span class="hero-proof-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Entrega por WhatsApp + Email
+            </span>
+          </div>
+        </div>
+
+        <!-- LIVE SIGNAL CARD (HERO PROOF WIDGET) -->
+        <aside class="signal-card" aria-label="Comparativa en vivo de señales publicitarias">
+          <div class="sc-header">
+            <div class="sc-title">
+              <span class="live-dot" aria-hidden="true"></span>
+              RADAR DE SEÑALES · MUESTRA REAL
+            </div>
+            <div class="sc-mode-tabs" role="tablist" aria-label="Cambiar capa de señal">
+              <button class="sc-mode-btn is-active" data-sc-tab="meta" role="tab" aria-selected="true">Meta Ads</button>
+              <button class="sc-mode-btn" data-sc-tab="google" role="tab" aria-selected="false">Google MXN</button>
+            </div>
+          </div>
+
+          <div class="sc-body">
+            <!-- PANEL 1: META ADS LONGEVITY -->
+            <div class="sc-panel is-active" id="sc-panel-meta" role="tabpanel">
+              <div class="sc-row sc-row--unproven">
+                <div class="sc-row-top">
+                  <span class="sc-badge sc-badge--warn">SIN COMPROBAR</span>
+                  <span class="sc-meta">RIVALES A–E · ÚLTIMOS 7 DÍAS</span>
+                </div>
+                <div class="sc-metric-line">
+                  <span class="sc-big-num sc-big-num--sig">85</span>
+                  <span class="sc-metric-label">lanzamientos nuevos en 7d (79.4%)</span>
+                </div>
+                <div class="sc-bar-track" aria-hidden="true">
+                  <div class="sc-bar-fill-sig" style="width: 79.4%;"></div>
+                </div>
+                <p class="sc-note">
+                  Ruido de temporada. Lanzar volumen masivo no prueba rentabilidad: la mayoría se apaga antes de cumplir 14 días.
+                </p>
+              </div>
+
+              <div class="sc-row sc-row--proven">
+                <div class="sc-row-top">
+                  <span class="sc-badge sc-badge--green">COMPROBADO · GANADOR</span>
+                  <span class="sc-meta">RIVAL C · VIDEO CRUDO + DM</span>
+                </div>
+                <div class="sc-metric-line">
+                  <span class="sc-big-num sc-big-num--grn">132d</span>
+                  <span class="sc-metric-label">activo sin apagarse (3 variantes)</span>
+                </div>
+                <div class="sc-quote">“Hagamos matemáticas…”</div>
+                <p class="sc-note">
+                  Nadie paga 4 meses seguidos por un anuncio que no imprime leads rentables. Te decimos exactamente qué hook, formato y funnel replicar.
+                </p>
+              </div>
+            </div>
+
+            <!-- PANEL 2: GOOGLE SEARCH ARBITRAGE -->
+            <div class="sc-panel" id="sc-panel-google" role="tabpanel">
+              <div class="sc-row sc-row--unproven">
+                <div class="sc-row-top">
+                  <span class="sc-badge sc-badge--warn">SATURADO · PAUSAR PUJA</span>
+                  <span class="sc-meta">GOOGLE ADS MX · DEMANDA EN CAÍDA</span>
+                </div>
+                <div class="sc-metric-line">
+                  <span class="sc-big-num sc-big-num--sig">98/100</span>
+                  <span class="sc-metric-label">“lotes residenciales merida” (−67% YoY)</span>
+                </div>
+                <div class="sc-bar-track" aria-hidden="true">
+                  <div class="sc-bar-fill-sig" style="width: 98%;"></div>
+                </div>
+                <p class="sc-note">
+                  Toda tu competencia quema presupuesto peleando el mismo término genérico a $39.18 MXN por clic mientras la demanda cae.
+                </p>
+              </div>
+
+              <div class="sc-row sc-row--proven">
+                <div class="sc-row-top">
+                  <span class="sc-badge sc-badge--green">ARBITRAJE · OPORTUNIDAD</span>
+                  <span class="sc-meta">ALTA INTENCIÓN · BAJA COMPETENCIA</span>
+                </div>
+                <div class="sc-metric-line">
+                  <span class="sc-big-num sc-big-num--grn">9/100</span>
+                  <span class="sc-metric-label">“privadas en merida” (+23% YoY)</span>
+                </div>
+                <div class="sc-quote">“casas en venta merida norte” → +50% YoY · $12.77 MXN CPC</div>
+                <p class="sc-note">
+                  Huecos verificados directo en Google Keyword Planner (MXN) para capturar compradores reales sin entrar en guerras de descuentos.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sc-footer">
+            <span>FUENTE: META ADS LIBRARY + GOOGLE API MXN</span>
+            <strong>CORTE SEMANAL · 07:00 AM</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 1 — THESIS STRIP ("LO NUEVO SON PRUEBAS. LA LONGEVIDAD ES DINERO.")
+         ====================================================================== -->
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">01 · LA TESIS OPERATIVA</div>
+            <h2 class="section-title">Lo nuevo son pruebas. La longevidad es dinero.</h2>
+            <p class="section-sub">
+              Tus competidores gastan miles de pesos cada mes probando ángulos publicitarios. Nosotros filtramos el ruido y te entregamos solo lo que ya demostraron que sí convierte.
+            </p>
+          </div>
+          <div class="section-head-meta">3 CAPAS DE AUDITORÍA<br>CRUZADAS CADA SEMANA</div>
+        </div>
+
+        <div class="thesis-grid">
+          <article class="thesis-col">
+            <div class="thesis-num-row">
+              <span class="thesis-num">01</span>
+              <span class="thesis-tag">META ADS LIBRARY</span>
+            </div>
+            <h3 class="thesis-title">Meta Ads Longevity</h3>
+            <p class="thesis-body">
+              Detectamos qué anuncios de tus rivales llevan <strong>más de 60, 90 o 130 días activos sin apagarse</strong>. Auditamos el creativo real, el hook de los primeros 3 segundos, la mezcla de formatos (video, DCO, estático) y el destino exacto de su tráfico: Lead Form, Landing o WhatsApp.
+            </p>
+            <div class="thesis-stat">FILTRO: LONGEVIDAD = RENTABILIDAD PROBADA</div>
+          </article>
+
+          <article class="thesis-col">
+            <div class="thesis-num-row">
+              <span class="thesis-num">02</span>
+              <span class="thesis-tag">GOOGLE KEYWORD API</span>
+            </div>
+            <h3 class="thesis-title">Google Search Arbitrage (MXN)</h3>
+            <p class="thesis-body">
+              Encontramos búsquedas con <strong>alta intención de compra y baja competencia real en pesos mexicanos</strong>. Te mostramos qué palabras están saturadas (para pausar fuga de caja) y en cuáles el clic comprador está barato y creciendo año contra año.
+            </p>
+            <div class="thesis-stat">MONEDA LOCAL: CPC Y TENDENCIA YOY EN MXN</div>
+          </article>
+
+          <article class="thesis-col">
+            <div class="thesis-num-row">
+              <span class="thesis-num">03</span>
+              <span class="thesis-tag thesis-tag--pro">RADAR PRO</span>
+            </div>
+            <h3 class="thesis-title">Radar de Mercado Pro</h3>
+            <p class="thesis-body">
+              Rastreamos semanalmente <strong>nuevos lanzamientos, cambios de precios de lista, promociones e inventario público</strong> en portales y landings de tus competidores directos. Te enteras antes de que tus prospectos te lo mencionen en una cotización.
+            </p>
+            <div class="thesis-stat">VIGILANCIA: PRECIOS, OFERTAS Y LANZAMIENTOS</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2 — INTERACTIVE EXPEDIENTE VIEWER
+         ====================================================================== -->
+    <section class="section section--paper-alt" id="expediente">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">02 · ENTREGABLE REAL · CERO HUMO</div>
+            <h2 class="section-title">Qué recibes cada Lunes 07:00 AM</h2>
+            <p class="section-sub">
+              Explora las 4 páginas reales de nuestro <strong>Expediente #01 (Sector Inmobiliario Mérida)</strong>, escucha el audio ejecutivo de 3 minutos y revisa los guiones que tu equipo puede grabar el mismo lunes.
+            </p>
+          </div>
+          <div class="section-head-meta">EXPEDIENTE // 01<br>PDF 4 PÁGS + AUDIO + 5 GUIONES</div>
+        </div>
+
+        <div class="viewer-layout">
+          <!-- INTERACTIVE TABS -->
+          <div class="viewer-sidebar" role="tablist" aria-label="Páginas del Expediente">
+            <button class="viewer-tab is-active" data-page="1" role="tab" aria-selected="true">
+              <div class="vt-kicker">PÁGINA 01 / 04</div>
+              <div class="vt-title">Pág 01 · Radar y Velocidad</div>
+              <div class="vt-desc">KPIs de parrilla activa, velocidad de lanzamientos 7D vs. base histórica y tabla comparativa de funnels por competidor.</div>
+            </button>
+
+            <button class="viewer-tab" data-page="2" role="tab" aria-selected="false">
+              <div class="vt-kicker">PÁGINA 02 / 04</div>
+              <div class="vt-title">Pág 02 · Autopsia Visual</div>
+              <div class="vt-desc">Capturas reales de los 4 anuncios ganadores con mayor longevidad, su hook exacto, por qué convierten y mapa de destinos de tráfico.</div>
+            </button>
+
+            <button class="viewer-tab" data-page="3" role="tab" aria-selected="false">
+              <div class="vt-kicker">PÁGINA 03 / 04</div>
+              <div class="vt-title">Pág 03 · Arbitraje Google</div>
+              <div class="vt-desc">Índice de saturación (0–100), CPC real en MXN, tendencia YoY y los 3 puntos ciegos de tu competencia para robar cuota sin descuentos.</div>
+            </button>
+
+            <button class="viewer-tab" data-page="4" role="tab" aria-selected="false">
+              <div class="vt-kicker">PÁGINA 04 / 04</div>
+              <div class="vt-title">Pág 04 · 5 Guiones Listos</div>
+              <div class="vt-desc">Cinco piezas ejecutables (Reels, video crudo, carrusel y Google Search) con hook 0–3s, estructura y CTA listos para tu junta 9 AM.</div>
+            </button>
+          </div>
+
+          <!-- OBSIDIAN BEZEL PREVIEW -->
+          <div class="viewer-bezel">
+            <div class="bezel-bar">
+              <div class="bezel-file">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="bezelFilename">EXPEDIENTE-01-PAG-01-RADAR.PDF</span>
+              </div>
+              <div class="bezel-controls">
+                <button class="bezel-btn" id="prevPageBtn" aria-label="Página anterior">← Ant</button>
+                <button class="bezel-btn" id="nextPageBtn" aria-label="Página siguiente">Sig →</button>
+                <button class="bezel-btn" id="zoomPageBtn" aria-label="Ampliar página en pantalla completa">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+                    <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+                  </svg>
+                  Ampliar
+                </button>
+              </div>
+            </div>
+
+            <div class="bezel-stage">
+              <div class="bezel-img-wrap" id="bezelZoomTrigger" title="Clic para ampliar página completa">
+                <img id="expedienteImg" src="./assets/demo/page-1.png" alt="Expediente #01 Página 1 — Radar y Velocidad de lanzamientos en Meta Ads" />
+              </div>
+            </div>
+
+            <div class="bezel-caption">
+              <div class="bezel-caption-txt" id="bezelCaption">
+                <strong>Pág 01 · Radar y Velocidad:</strong> 107 anuncios activos auditados en 5 desarrolladoras; 79.4% renovados en 7 días.
+              </div>
+              <div class="bezel-page-count" id="bezelCount">PÁGINA 01 / 04</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COMPANION DELIVERY: AUDIO 3 MIN + 5 READY SCRIPTS -->
+        <div class="companion-grid">
+          <!-- REAL PLAYABLE WHATSAPP AUDIO CARD -->
+          <div class="audio-card">
+            <div>
+              <div class="audio-kicker">
+                <span>NOTA DE VOZ EJECUTIVA · WHATSAPP</span>
+                <span>03:00 MIN</span>
+              </div>
+              <h3 class="audio-title">Audio de 3 minutos para escuchar con tu café del lunes</h3>
+              <p class="audio-desc">
+                Si eres Dueño o Director General y no tienes tiempo de abrir un PDF antes de entrar a junta, escuchas el resumen exacto: qué movió tu competencia, dónde está barato el clic y qué 2 decisiones tomar hoy.
+              </p>
+            </div>
+
+            <div>
+              <div class="wa-player">
+                <button class="wa-play-btn" id="audioPlayBtn" aria-label="Reproducir audio ejecutivo de muestra">
+                  <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="6 4 20 12 6 20 6 4"/>
+                  </svg>
+                  <svg id="pauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                    <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+                  </svg>
+                </button>
+                <div class="wa-track-col">
+                  <div class="wa-track-top">
+                    <span>LOS INFILTRADOS · EXPEDIENTE #01 (MUESTRA REAL)</span>
+                    <span id="audioTimer">00:00 / 03:05</span>
+                  </div>
+                  <div class="wa-wave" id="waWave" role="slider" aria-label="Progreso del audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"></div>
+                </div>
+              </div>
+              <audio id="demoAudio" preload="metadata" src="./assets/demo/audio-01-inmobiliarias-merida.mp3"></audio>
+            </div>
+          </div>
+
+          <!-- 5 READY SCRIPTS CARD -->
+          <div class="scripts-card">
+            <div>
+              <div class="eyebrow">ENTREGABLE DE ACCIÓN · JUNTA 9 AM</div>
+              <h3 class="audio-title" style="color:var(--ink);">5 guiones y jugadas listas para grabar y pautar hoy</h3>
+              <p class="audio-desc" style="color:var(--ink-soft);">
+                Nada de “sugerencias genéricas”. Cada guion indica formato, rival al que ataca, hook exacto de los primeros 3 segundos, estructura y CTA.
+              </p>
+            </div>
+
+            <div class="scripts-list">
+              <div class="script-mini">
+                <span class="script-mini-idx">01</span>
+                <div>
+                  <span class="script-mini-name">Anti-Estafa: Los 3 papeles antes de dar $1 peso</span>
+                  <span class="script-mini-sub">Hook 0–3s en obra real atacando el hueco legal ignorado por 106 de 107 anuncios.</span>
+                </div>
+                <span class="script-mini-tag">REEL · 40S</span>
+              </div>
+              <div class="script-mini">
+                <span class="script-mini-idx">02</span>
+                <div>
+                  <span class="script-mini-name">Matemáticas de Diciembre: Aguinaldo a 36 meses</span>
+                  <span class="script-mini-sub">Replica formato ganador de 132 días (libreta/pizarrón a cámara) hacia WhatsApp.</span>
+                </div>
+                <span class="script-mini-tag">REEL · 35S</span>
+              </div>
+              <div class="script-mini">
+                <span class="script-mini-idx">03</span>
+                <div>
+                  <span class="script-mini-name">Render vs. Realidad: Privada sin filtros lunes 10 AM</span>
+                  <span class="script-mini-sub">Video crudo con celular para romper la ceguera de renders pulidos en feed.</span>
+                </div>
+                <span class="script-mini-tag">VIDEO · 30S</span>
+              </div>
+              <div class="script-mini">
+                <span class="script-mini-idx">04</span>
+                <div>
+                  <span class="script-mini-name">Campaña Quirúrgica Search: Arbitraje CPC MXN</span>
+                  <span class="script-mini-sub">Pausa término saturado (98/100) y captura nichos con competencia 9/100 a $12.77 MXN.</span>
+                </div>
+                <span class="script-mini-tag">GOOGLE ADS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3 — BUILT FOR TWO BUYERS
+         ====================================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">03 · DISEÑADO PARA DECIDIR Y EJECUTAR</div>
+            <h2 class="section-title">Un mismo expediente. Dos ventajas inmediatas.</h2>
+          </div>
+          <div class="section-head-meta">DIRECCIÓN GENERAL × MARKETING</div>
+        </div>
+
+        <div class="buyers-grid">
+          <div class="buyer-col">
+            <div class="buyer-role">PERFIL 01 · DUEÑO / DIRECTOR GENERAL</div>
+            <h3 class="buyer-h3">Visibilidad real del mercado y criterio para exigirle a tu agencia.</h3>
+            <ul class="buyer-list">
+              <li>
+                <span class="bullet-mark" aria-hidden="true">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <div><strong>Cero puntos ciegos frente a tus rivales:</strong> sabes en 3 minutos de audio si un competidor bajó precios, lanzó una nueva oferta o está acaparando pauta en tu zona.</div>
+              </li>
+              <li>
+                <span class="bullet-mark" aria-hidden="true">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <div><strong>Audita a tu agencia o equipo con datos propios:</strong> deja de depender únicamente del reporte mensual que te envía quien gasta tu presupuesto.</div>
+              </li>
+              <li>
+                <span class="bullet-mark" aria-hidden="true">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <div><strong>Protege tu caja:</strong> deja de financiar experimentos ciegos y dirige pauta hacia formatos, mensajes y búsquedas ya probadas en tu plaza.</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="buyer-col">
+            <div class="buyer-role">PERFIL 02 · DIRECTOR DE MARKETING / AGENCIA</div>
+            <h3 class="buyer-h3">Entra a la junta del lunes 9 AM con data dura y 5 guiones listos.</h3>
+            <ul class="buyer-list">
+              <li>
+                <span class="bullet-mark bullet-mark--sig" aria-hidden="true">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <div><strong>Ahorra 6 a 8 horas cada semana:</strong> eliminamos el trabajo manual de revisar Meta Ads Library, descargar creativos y cruzar Keyword Planner uno por uno.</div>
+              </li>
+              <li>
+                <span class="bullet-mark bullet-mark--sig" aria-hidden="true">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <div><strong>Aprobación rápida de campañas:</strong> respalda cada nuevo guion con evidencia visual de los anuncios que llevan >90 días escalando en tu industria.</div>
+              </li>
+              <li>
+                <span class="bullet-mark bullet-mark--sig" aria-hidden="true">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <div><strong>Briefs listos para producción:</strong> entrega directo a tu filmmaker o media buyer hooks 0–3s, formatos y palabras clave exactas en MXN.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4 — TRANSPARENT PRICING (USD/MONTH)
+         ====================================================================== -->
+    <section class="section section--paper-alt" id="planes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">04 · PLANES TRANSPARENTES</div>
+            <h2 class="section-title">Cero costo de setup. Cancela cuando quieras.</h2>
+            <p class="section-sub">
+              Precios claros en USD al mes. Arranca primero probando gratis tu propio Expediente de 3 rivales y decide después con evidencia en mano.
+            </p>
+          </div>
+          <div class="section-head-meta">SUSCRIPCIÓN MENSUAL USD<br>SIN PLAZO FORZOSO</div>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- PLAN 1: RADAR SEMANAL -->
+          <article class="plan-card">
+            <div class="plan-top">
+              <h3 class="plan-name">Radar Semanal</h3>
+              <span class="plan-badge plan-badge--muted">1 MARCA</span>
+            </div>
+            <div class="plan-price-row">
+              <span class="plan-price">$149</span>
+              <span class="plan-unit">USD / mes</span>
+            </div>
+            <p class="plan-desc">
+              Para empresas que quieren dominar la pauta de su plaza y llegar cada lunes con ventaja real.
+            </p>
+            <ul class="plan-features">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>5 competidores exactos</strong> elegidos por ti</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Auditoría semanal Meta Ads Library + Google Search (MXN)</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>PDF Editorial de 4 páginas</strong> cada lunes 07:00 AM</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Audio Ejecutivo de 3 minutos</strong> listo para dirección</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>5 guiones y jugadas</strong> listas para grabar y pautar</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Entrega puntual por WhatsApp + Email</span>
+              </li>
+            </ul>
+            <a href="#demo-gratis" class="btn btn-outline plan-cta" data-select-plan="Radar Semanal ($149 USD/mes)">Probar Gratis → Radar Semanal</a>
+          </article>
+
+          <!-- PLAN 2: RADAR PRO (FEATURED OBSIDIAN) -->
+          <article class="plan-card plan-card--featured">
+            <div class="plan-top">
+              <h3 class="plan-name">Radar Pro</h3>
+              <span class="plan-badge">RECOMENDADO</span>
+            </div>
+            <div class="plan-price-row">
+              <span class="plan-price">$249</span>
+              <span class="plan-unit">USD / mes</span>
+            </div>
+            <p class="plan-desc">
+              Para marcas y desarrolladores que vigilan no solo anuncios, sino lanzamientos, precios e inventario público.
+            </p>
+            <ul class="plan-features">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Hasta 10 competidores exactos</strong> en tu radar</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Todo lo incluido en <strong>Radar Semanal</strong> (PDF + Audio + 5 guiones)</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Monitoreo semanal de <strong>nuevos lanzamientos</strong> públicos</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Rastreo de <strong>cambios de precios</strong> en landings y portales</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Alertas de <strong>inventario y disponibilidad</strong> pública</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Soporte prioritario y ajuste de rivales por WhatsApp</span>
+              </li>
+            </ul>
+            <a href="#demo-gratis" class="btn btn-primary plan-cta" data-select-plan="Radar Pro ($249 USD/mes)">Pedir Demo Gratis · Radar Pro</a>
+          </article>
+
+          <!-- PLAN 3: AGENCIA / MULTI-MARCA -->
+          <article class="plan-card">
+            <div class="plan-top">
+              <h3 class="plan-name">Agencia / Multi-Marca</h3>
+              <span class="plan-badge plan-badge--muted">WHITE-LABEL</span>
+            </div>
+            <div class="plan-price-row">
+              <span class="plan-price">$399</span>
+              <span class="plan-unit">USD / mes</span>
+            </div>
+            <p class="plan-desc">
+              Para agencias de performance y grupos empresariales con múltiples marcas, plazas o desarrollos.
+            </p>
+            <ul class="plan-features">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Hasta 3 marcas o clientes distintos</strong> incluidos</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span><strong>Expedientes White-Label</strong> listos para presentar en juntas de clientes</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Audio ejecutivo de 3 min + 5 guiones por cada marca</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Cobertura Meta Ads + Google Search (MXN) + Radar Pro</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Facturación empresarial y marcas adicionales bajo tarifa preferencial</span>
+              </li>
+            </ul>
+            <a href="#demo-gratis" class="btn btn-dark plan-cta" data-select-plan="Agencia / Multi-Marca ($399 USD/mes)">Solicitar Plan Agencia</a>
+          </article>
+        </div>
+
+        <p class="pricing-footnote">
+          SIN COSTO DE ACTIVACIÓN · CANCELA EN 1 CLIC · FACTURA DISPONIBLE EN MÉXICO Y LATAM
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5 — INTERACTIVE "PIDE TU EXPEDIENTE GRATIS (3 RIVALES)" FORM
+         ====================================================================== -->
+    <section class="section section--obsidian" id="demo-gratis">
+      <div class="container demo-grid">
+        <div>
+          <div class="eyebrow eyebrow--dark">05 · PRUEBA CON TUS RIVALES REALES</div>
+          <h2 class="section-title section-title--light">
+            Pide tu Expediente Gratis de 3 rivales.
+          </h2>
+          <p class="section-sub section-sub--light">
+            Antes de pagar un solo peso, comprueba la calidad del análisis sobre tu propio mercado. Dinos quiénes son tus 3 competidores directos y te enviamos tu muestra por WhatsApp.
+          </p>
+
+          <div class="demo-steps">
+            <div class="demo-step">
+              <div class="demo-step-num">01</div>
+              <div>
+                <h4>Configuras tu plaza y 3 rivales</h4>
+                <p>Llenas el formulario en 45 segundos y envías el brief directo a nuestro WhatsApp operativo.</p>
+              </div>
+            </div>
+            <div class="demo-step">
+              <div class="demo-step-num">02</div>
+              <div>
+                <h4>Auditamos su pauta real y Google MXN</h4>
+                <p>Revisamos Meta Ads Library, longevidad de anuncios, funnels y arbitraje de búsquedas en tu ciudad.</p>
+              </div>
+            </div>
+            <div class="demo-step">
+              <div class="demo-step-num">03</div>
+              <div>
+                <h4>Recibes tu muestra sin compromiso</h4>
+                <p>Te llega directo a tu WhatsApp listo para revisar con tu socio o director de marketing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="demoForm" novalidate>
+            <div class="form-grid-2">
+              <div class="field" data-field="nombre">
+                <label for="nombre">Nombre *</label>
+                <input id="nombre" name="nombre" type="text" placeholder="Ej. Carlos Méndez" autocomplete="name" required />
+                <span class="field-error">Ingresa tu nombre.</span>
+              </div>
+
+              <div class="field" data-field="empresa">
+                <label for="empresa">Empresa / Marca *</label>
+                <input id="empresa" name="empresa" type="text" placeholder="Ej. Desarrollos Norte" autocomplete="organization" required />
+                <span class="field-error">Ingresa el nombre de tu empresa.</span>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field" data-field="nicho">
+                <label for="nicho">Industria / Sub-nicho *</label>
+                <input id="nicho" name="nicho" type="text" placeholder="Ej. Depas 1–2 recámaras Temozón Norte" required />
+                <span class="field-error">Indica tu nicho o producto principal.</span>
+              </div>
+
+              <div class="field" data-field="ciudad">
+                <label for="ciudad">Ciudad / Plaza *</label>
+                <input id="ciudad" name="ciudad" type="text" placeholder="Ej. Mérida, Yucatán" required />
+                <span class="field-error">Indica tu ciudad o mercado.</span>
+              </div>
+            </div>
+
+            <div class="field" data-field="plan">
+              <label for="plan">Interés inicial</label>
+              <select id="plan" name="plan">
+                <option value="Expediente Demo Gratis (3 rivales)">Expediente Demo Gratis (3 rivales)</option>
+                <option value="Radar Semanal ($149 USD/mes)">Radar Semanal ($149 USD/mes)</option>
+                <option value="Radar Pro ($249 USD/mes)">Radar Pro ($249 USD/mes)</option>
+                <option value="Agencia / Multi-Marca ($399 USD/mes)">Agencia / Multi-Marca ($399 USD/mes)</option>
+              </select>
+            </div>
+
+            <div class="rivals-group">
+              <span class="rivals-label">3 COMPETIDORES QUE QUIERES ESPIAR *</span>
+              <div class="rivals-inputs">
+                <div class="field" data-field="rival1" style="margin-bottom:0;">
+                  <label for="rival1">Competidor 1</label>
+                  <input id="rival1" name="rival1" type="text" placeholder="@marca o nombre" required />
+                  <span class="field-error">Requerido</span>
+                </div>
+                <div class="field" data-field="rival2" style="margin-bottom:0;">
+                  <label for="rival2">Competidor 2</label>
+                  <input id="rival2" name="rival2" type="text" placeholder="@marca o nombre" required />
+                  <span class="field-error">Requerido</span>
+                </div>
+                <div class="field" data-field="rival3" style="margin-bottom:0;">
+                  <label for="rival3">Competidor 3</label>
+                  <input id="rival3" name="rival3" type="text" placeholder="@marca o nombre" required />
+                  <span class="field-error">Requerido</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">
+              Preparar mi Expediente Gratis por WhatsApp →
+            </button>
+            <p class="form-note">Sin tarjeta de crédito · Cero accesos a tus cuentas · Respuesta directa por WhatsApp</p>
+          </form>
+
+          <!-- CONFIRMATION STATE -->
+          <div class="confirm-box" id="confirmBox" aria-live="polite">
+            <div class="confirm-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              SOLICITUD VALIDADA Y LISTA
+            </div>
+            <h3 class="confirm-title">Tu brief está listo para infiltrarse.</h3>
+            <p class="confirm-sub">
+              Envía este resumen por WhatsApp en 1 clic para que arranquemos la auditoría gratuita de tus 3 competidores.
+            </p>
+            <div class="confirm-preview" id="confirmPreview"></div>
+            <div class="confirm-actions">
+              <a id="waLaunchBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1;">
+                Enviar solicitud por WhatsApp →
+              </a>
+              <button type="button" id="copyBriefBtn" class="btn btn-secondary-dark">
+                Copiar resumen
+              </button>
+            </div>
+            <button type="button" id="editFormBtn" class="confirm-edit">← Editar competidores o datos</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6 — SHORT HIGH-TRUST FAQ (4 QUESTIONS)
+         ====================================================================== -->
+    <section class="section section--tight" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">06 · PREGUNTAS FRECUENTES</div>
+            <h2 class="section-title">Respuestas directas, sin letra chica.</h2>
+          </div>
+          <div class="section-head-meta">TRANSPARENCIA OPERATIVA</div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button class="faq-btn" type="button" aria-expanded="true">
+              <span>¿De dónde salen los datos? ¿Es 100% legal?</span>
+              <span class="faq-icon" aria-hidden="true">−</span>
+            </button>
+            <div class="faq-answer">
+              Sí, 100% legal y auditable. Toda la información proviene exclusivamente de fuentes públicas oficiales: <strong>Meta Ads Library</strong>, <strong>Google Keyword Planner API (en MXN)</strong>, y sitios web, landings o portales de acceso público. No hackeamos cuentas ni accedemos a información privada.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-btn" type="button" aria-expanded="false">
+              <span>¿Sirve para mi nicho y ciudad específicos?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Sí. No enviamos reportes genéricos de industria. Configuramos el monitoreo sobre los <strong>competidores exactos que tú nos indiques</strong> y filtramos la inteligencia de Google Search por tu plaza, sub-nicho y tipo de cliente (inmobiliario, clínicas, energía solar, automotriz, educación, B2B o comercio local).
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-btn" type="button" aria-expanded="false">
+              <span>¿Tengo que instalar algo o dar acceso a mis cuentas de anuncios?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Nada. Cero accesos a tu Business Manager, cero píxeles y cero integraciones técnicas. Solo nos entregas la lista de competidores que quieres vigilar y cada lunes a las 07:00 AM llega el expediente PDF, el audio de 3 minutos y los 5 guiones directo a tu WhatsApp y correo.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-btn" type="button" aria-expanded="false">
+              <span>¿Hay plazo forzoso o costo de implementación?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Ninguno. Cero cuotas de setup y cero contratos anuales obligatorios. Es una suscripción mensual que puedes pausar o cancelar en 1 clic antes de tu siguiente fecha de corte.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#" class="brand-lock" aria-label="Los Infiltrados">
+            <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect x="4" y="4" width="56" height="56" rx="12" stroke="#F4F1EA" stroke-width="4.5"/>
+              <circle cx="32" cy="32" r="15" stroke="#F4F1EA" stroke-width="3.2" stroke-dasharray="6 5"/>
+              <line x1="32" y1="8" x2="32" y2="20" stroke="#F4F1EA" stroke-width="3.2"/>
+              <line x1="32" y1="44" x2="32" y2="56" stroke="#F4F1EA" stroke-width="3.2"/>
+              <line x1="8" y1="32" x2="20" y2="32" stroke="#F4F1EA" stroke-width="3.2"/>
+              <line x1="44" y1="32" x2="56" y2="32" stroke="#F4F1EA" stroke-width="3.2"/>
+              <circle cx="32" cy="32" r="6.5" fill="#FF4D1C"/>
+            </svg>
+            <span class="brand-txt">LOS INFILTRADOS</span>
+            <span class="brand-pill">.ai</span>
+          </a>
+          <p class="footer-tagline">Agentes de IA infiltrados en la pauta de tu competencia.</p>
+        </div>
+
+        <div>
+          <div class="footer-domain">losinfiltrados.com</div>
+          <nav class="footer-nav" aria-label="Enlaces de pie de página">
+            <a class="nav-link" href="#como-funciona">Cómo funciona</a>
+            <a class="nav-link" href="#expediente">Ver Expediente</a>
+            <a class="nav-link" href="#planes">Planes</a>
+            <a class="nav-link" href="#demo-gratis">Demo Gratis</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>INTELIGENCIA COMPETITIVA SOBRE FUENTES PÚBLICAS OFICIALES · MÉXICO &amp; LATAM</span>
+        <span>© 2026 LOS INFILTRADOS .AI · LUNES 07:00 AM</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       LIGHTBOX MODAL (INSPECT EXPEDIENTE FULL-SIZE)
+       ======================================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada del expediente">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span class="mono" style="font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;" id="lightboxTitle">PÁGINA 01 / 04</span>
+        <button class="bezel-btn" id="lightboxClose" type="button">Cerrar (ESC)</button>
+      </div>
+      <img class="lightbox-img" id="lightboxImg" src="./assets/demo/page-1.png" alt="Página ampliada del Expediente #01" />
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT — ZERO EXTERNAL DEPENDENCIES
+       ======================================================================== -->
+  <script>
+    /**
+     * CONFIGURACIÓN DE LANZAMIENTO — LOS INFILTRADOS .AI
+     * Cambia WHATSAPP_NUMBER al número comercial de WhatsApp (código país + número sin + ni espacios).
+     */
+    const WHATSAPP_NUMBER = '5219991229634';
+
+    (function () {
+      /* ----------------------------------------------------------------------
+         1. MOBILE NAVIGATION
+         ---------------------------------------------------------------------- */
+      const navToggle = document.getElementById('navToggle');
+      const navMobile = document.getElementById('navMobile');
+      if (navToggle && navMobile) {
+        navToggle.addEventListener('click', () => {
+          const isOpen = navMobile.classList.toggle('is-open');
+          navToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        navMobile.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            navMobile.classList.remove('is-open');
+            navToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         2. HERO LIVE SIGNAL CARD SWITCHER (META ADS vs GOOGLE MXN)
+         ---------------------------------------------------------------------- */
+      const scButtons = document.querySelectorAll('[data-sc-tab]');
+      const scPanels = {
+        meta: document.getElementById('sc-panel-meta'),
+        google: document.getElementById('sc-panel-google')
+      };
+      scButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-sc-tab');
+          scButtons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          Object.keys(scPanels).forEach((key) => {
+            if (scPanels[key]) {
+              scPanels[key].classList.toggle('is-active', key === target);
+            }
+          });
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. INTERACTIVE 4-PAGE EXPEDIENTE VIEWER + LIGHTBOX
+         ---------------------------------------------------------------------- */
+      const PAGES = {
+        1: {
+          src: './assets/demo/page-1.png',
+          alt: 'Expediente #01 Página 1 — Radar y Velocidad de lanzamientos en Meta Ads',
+          file: 'EXPEDIENTE-01-PAG-01-RADAR.PDF',
+          count: 'PÁGINA 01 / 04',
+          caption: '<strong>Pág 01 · Radar y Velocidad:</strong> 107 anuncios activos auditados en 5 desarrolladoras; 79.4% renovados en 7 días.'
+        },
+        2: {
+          src: './assets/demo/page-2.png',
+          alt: 'Expediente #01 Página 2 — Autopsia Visual de los 4 anuncios ganadores',
+          file: 'EXPEDIENTE-01-PAG-02-AUTOPSIA.PDF',
+          count: 'PÁGINA 02 / 04',
+          caption: '<strong>Pág 02 · Autopsia Visual:</strong> Capturas reales de ganadores con hasta 132 días activos y mapa proporcional de funnels.'
+        },
+        3: {
+          src: './assets/demo/page-3.png',
+          alt: 'Expediente #01 Página 3 — Arbitraje Google Search en MXN y 3 puntos ciegos',
+          file: 'EXPEDIENTE-01-PAG-03-GOOGLE-MXN.PDF',
+          count: 'PÁGINA 03 / 04',
+          caption: '<strong>Pág 03 · Arbitraje Google MXN:</strong> Índice de competencia (9/100 vs 98/100), CPC real en pesos y 3 huecos para robar cuota.'
+        },
+        4: {
+          src: './assets/demo/page-4.png',
+          alt: 'Expediente #01 Página 4 — 5 guiones y jugadas listas para junta 9 AM',
+          file: 'EXPEDIENTE-01-PAG-04-5-GUIONES.PDF',
+          count: 'PÁGINA 04 / 04',
+          caption: '<strong>Pág 04 · 5 Guiones Listos:</strong> Hooks exactos (0–3s), estructura visual, CTA y campaña quirúrgica para ejecutar hoy.'
+        }
+      };
+
+      let currentPage = 1;
+      const tabButtons = document.querySelectorAll('.viewer-tab');
+      const expImg = document.getElementById('expedienteImg');
+      const bezelFilename = document.getElementById('bezelFilename');
+      const bezelCaption = document.getElementById('bezelCaption');
+      const bezelCount = document.getElementById('bezelCount');
+      const prevPageBtn = document.getElementById('prevPageBtn');
+      const nextPageBtn = document.getElementById('nextPageBtn');
+      const zoomPageBtn = document.getElementById('zoomPageBtn');
+      const bezelZoomTrigger = document.getElementById('bezelZoomTrigger');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxClose = document.getElementById('lightboxClose');
+
+      function setPage(num) {
+        currentPage = num;
+        const p = PAGES[num];
+        if (!p) return;
+        expImg.src = p.src;
+        expImg.alt = p.alt;
+        bezelFilename.textContent = p.file;
+        bezelCaption.innerHTML = p.caption;
+        bezelCount.textContent = p.count;
+        tabButtons.forEach((btn) => {
+          const active = Number(btn.getAttribute('data-page')) === num;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setPage(Number(btn.getAttribute('data-page'))));
+      });
+      prevPageBtn.addEventListener('click', () => setPage(currentPage > 1 ? currentPage - 1 : 4));
+      nextPageBtn.addEventListener('click', () => setPage(currentPage < 4 ? currentPage + 1 : 1));
+
+      function openLightbox() {
+        const p = PAGES[currentPage];
+        lightboxImg.src = p.src;
+        lightboxImg.alt = p.alt;
+        lightboxTitle.textContent = p.file + ' — ' + p.count;
+        lightbox.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+      zoomPageBtn.addEventListener('click', openLightbox);
+      bezelZoomTrigger.addEventListener('click', openLightbox);
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
+      });
+
+      /* ----------------------------------------------------------------------
+         4. CUSTOM WHATSAPP EXECUTIVE AUDIO PLAYER (REAL MP3 SAMPLE)
+         ---------------------------------------------------------------------- */
+      const demoAudio = document.getElementById('demoAudio');
+      const audioPlayBtn = document.getElementById('audioPlayBtn');
+      const playIcon = document.getElementById('playIcon');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const audioTimer = document.getElementById('audioTimer');
+      const waWave = document.getElementById('waWave');
+
+      const BAR_HEIGHTS = [35, 58, 42, 78, 92, 54, 48, 86, 66, 40, 72, 95, 62, 46, 80, 56, 70, 88, 52, 38, 76, 90, 64, 50, 82, 60, 44, 68, 84, 54, 42, 66];
+      const waveBars = [];
+      BAR_HEIGHTS.forEach((h) => {
+        const bar = document.createElement('span');
+        bar.className = 'wa-bar';
+        bar.style.height = h + '%';
+        waWave.appendChild(bar);
+        waveBars.push(bar);
+      });
+
+      function formatTime(secs) {
+        if (!isFinite(secs) || secs < 0) return '00:00';
+        const m = Math.floor(secs / 60);
+        const s = Math.floor(secs % 60);
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function updateAudioUI() {
+        const dur = demoAudio.duration || 185;
+        const cur = demoAudio.currentTime || 0;
+        const pct = Math.min(1, cur / dur);
+        const playedCount = Math.round(pct * waveBars.length);
+        waveBars.forEach((bar, i) => bar.classList.toggle('is-played', i < playedCount));
+        audioTimer.textContent = formatTime(cur) + ' / ' + formatTime(dur);
+        waWave.setAttribute('aria-valuenow', String(Math.round(pct * 100)));
+      }
+
+      demoAudio.addEventListener('loadedmetadata', updateAudioUI);
+      demoAudio.addEventListener('timeupdate', updateAudioUI);
+      demoAudio.addEventListener('ended', () => {
+        playIcon.style.display = 'block';
+        pauseIcon.style.display = 'none';
+      });
+
+      audioPlayBtn.addEventListener('click', () => {
+        if (demoAudio.paused) {
+          demoAudio.play().catch(() => {});
+          playIcon.style.display = 'none';
+          pauseIcon.style.display = 'block';
+        } else {
+          demoAudio.pause();
+          playIcon.style.display = 'block';
+          pauseIcon.style.display = 'none';
+        }
+      });
+
+      waWave.addEventListener('click', (e) => {
+        const rect = waWave.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        if (isFinite(demoAudio.duration)) {
+          demoAudio.currentTime = ratio * demoAudio.duration;
+          updateAudioUI();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         5. PRICING PLAN PRE-SELECTION INTO DEMO FORM
+         ---------------------------------------------------------------------- */
+      const planSelect = document.getElementById('plan');
+      document.querySelectorAll('[data-select-plan]').forEach((cta) => {
+        cta.addEventListener('click', () => {
+          const val = cta.getAttribute('data-select-plan');
+          if (planSelect && val) planSelect.value = val;
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         6. DEMO FORM VALIDATION + WHATSAPP LINK & COPYABLE SUMMARY
+         ---------------------------------------------------------------------- */
+      const demoForm = document.getElementById('demoForm');
+      const confirmBox = document.getElementById('confirmBox');
+      const confirmPreview = document.getElementById('confirmPreview');
+      const waLaunchBtn = document.getElementById('waLaunchBtn');
+      const copyBriefBtn = document.getElementById('copyBriefBtn');
+      const editFormBtn = document.getElementById('editFormBtn');
+
+      const REQUIRED_FIELDS = ['nombre', 'empresa', 'nicho', 'ciudad', 'rival1', 'rival2', 'rival3'];
+      let latestSummaryText = '';
+
+      REQUIRED_FIELDS.forEach((id) => {
+        const input = document.getElementById(id);
+        if (input) {
+          input.addEventListener('input', () => {
+            const wrapper = demoForm.querySelector('[data-field="' + id + '"]');
+            if (wrapper && input.value.trim()) wrapper.classList.remove('has-error');
+          });
+        }
+      });
+
+      demoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+        let firstInvalid = null;
+
+        REQUIRED_FIELDS.forEach((id) => {
+          const input = document.getElementById(id);
+          const wrapper = demoForm.querySelector('[data-field="' + id + '"]');
+          const ok = input && input.value.trim().length > 0;
+          if (wrapper) wrapper.classList.toggle('has-error', !ok);
+          if (!ok) {
+            valid = false;
+            if (!firstInvalid) firstInvalid = input;
+          }
+        });
+
+        if (!valid) {
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+        const data = {
+          nombre: document.getElementById('nombre').value.trim(),
+          empresa: document.getElementById('empresa').value.trim(),
+          nicho: document.getElementById('nicho').value.trim(),
+          ciudad: document.getElementById('ciudad').value.trim(),
+          plan: document.getElementById('plan').value,
+          rivals: [
+            document.getElementById('rival1').value.trim(),
+            document.getElementById('rival2').value.trim(),
+            document.getElementById('rival3').value.trim()
+          ]
+        };
+
+        latestSummaryText = [
+          'Hola equipo de Los Infiltrados, quiero pedir mi Expediente Gratis (3 rivales):',
+          '',
+          '• Nombre: ' + data.nombre,
+          '• Empresa / Marca: ' + data.empresa,
+          '• Industria / Sub-nicho: ' + data.nicho,
+          '• Ciudad / Plaza: ' + data.ciudad,
+          '• Interés: ' + data.plan,
+          '• 3 Competidores a espiar:',
+          '  1) ' + data.rivals[0],
+          '  2) ' + data.rivals[1],
+          '  3) ' + data.rivals[2]
+        ].join('\n');
+
+        confirmPreview.textContent = latestSummaryText;
+        waLaunchBtn.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(latestSummaryText);
+
+        demoForm.style.display = 'none';
+        confirmBox.classList.add('is-visible');
+      });
+
+      copyBriefBtn.addEventListener('click', () => {
+        if (!latestSummaryText) return;
+        const onCopied = () => {
+          const prev = copyBriefBtn.textContent;
+          copyBriefBtn.textContent = 'Copiado ✓';
+          setTimeout(() => { copyBriefBtn.textContent = prev; }, 2200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(latestSummaryText).then(onCopied).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = latestSummaryText;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          onCopied();
+        }
+      });
+
+      editFormBtn.addEventListener('click', () => {
+        confirmBox.classList.remove('is-visible');
+        demoForm.style.display = 'block';
+      });
+
+      /* ----------------------------------------------------------------------
+         7. FAQ ACCORDION
+         ---------------------------------------------------------------------- */
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach((item) => {
+        const btn = item.querySelector('.faq-btn');
+        const icon = item.querySelector('.faq-icon');
+        btn.addEventListener('click', () => {
+          const isOpen = item.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', String(isOpen));
+          if (icon) icon.textContent = isOpen ? '−' : '+';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
