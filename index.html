@@ -2988,21 +2988,24 @@
      * En cuanto pegues aquí tus URLs de Stripe, el checkout de pago se abre directo.
      */
     const PAYMENT_LINKS = {
-      express39: '',
-      express58: '',
-      fundador99: '',
-      pro249: '',
-      agencia399: ''
+      express39: 'https://buy.stripe.com/dRm3cvdvR9Fv9dI7as8IU05',
+      express58: 'https://buy.stripe.com/28E9AT0J5eZP75AamE8IU07',
+      fundador99: 'https://buy.stripe.com/aFaaEXbnJ6tj4Xs52k8IU02',
+      pro249: 'https://buy.stripe.com/9B67sLdvRdVL89E8ew8IU03',
+      agencia399: 'https://buy.stripe.com/eVqdR93VheZP3TobqI8IU00'
     };
 
     (function () {
       /* 0. POST-PAYMENT ONBOARDING BANNER (?pago=ok) */
-      if (new URLSearchParams(window.location.search).get('pago') === 'ok') {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('pago') === 'ok') {
+        const paidPlan = urlParams.get('plan') || 'suscripcion';
+        const valMap = { express39: 39, express58: 58, fundador99: 99, pro249: 249, agencia399: 399 };
         const bar = document.createElement('div');
-        bar.style.cssText = 'background:#15803D;color:#FFFFFF;padding:14px 20px;text-align:center;font-weight:700;font-size:0.95rem;';
-        bar.innerHTML = 'Pago confirmado ✓ — Envía tus 5 competidores y ciudad por WhatsApp ahora mismo para arrancar tu expediente: <a href="https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hola equipo de Los Infiltrados, acabo de completar mi pago y aquí van mis 5 competidores + ciudad:') + '" style="text-decoration:underline;color:#FFFFFF;margin-left:6px;">Completar onboarding por WhatsApp →</a>';
+        bar.style.cssText = 'background:#15803D;color:#FFFFFF;padding:16px 20px;text-align:center;font-weight:700;font-size:0.95rem;';
+        bar.innerHTML = 'Pago confirmado ✓ — Envía tus 5 competidores y ciudad por WhatsApp ahora mismo para arrancar tu expediente: <a href="https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hola equipo de Los Infiltrados, acabo de completar mi pago (' + paidPlan + ') en Stripe y aquí van mis 5 competidores + ciudad:') + '" style="text-decoration:underline;color:#FFFFFF;margin-left:6px;">Completar onboarding por WhatsApp →</a>';
         document.body.prepend(bar);
-        if (typeof window.fbq === 'function') window.fbq('track', 'Purchase', { currency: 'USD', value: 99 });
+        if (typeof window.fbq === 'function') window.fbq('track', 'Purchase', { currency: 'USD', value: valMap[paidPlan] || 99, content_name: paidPlan });
       }
       /* 1. MOBILE NAV */
       const navToggle = document.getElementById('navToggle');
