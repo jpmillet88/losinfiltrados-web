@@ -1713,6 +1713,402 @@
         padding-right: 0;
       }
     }
+
+    /* ========================================================================
+       CRAFT V2 — EDITORIAL SERIF, MATERIALITY, REDACTION REVEAL & PIPELINE
+       ======================================================================== */
+    @font-face {
+      font-family: 'Instrument Serif';
+      src: url('./assets/fonts/InstrumentSerif-normal.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Instrument Serif';
+      src: url('./assets/fonts/InstrumentSerif-italic.woff2') format('woff2');
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    /* Tactile editorial paper / anodized metal grain (2.4% opacity, zero lag) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      pointer-events: none;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    /* Editorial Serif Italic Accent (Stripe Press / Monocle contrast) */
+    .serif-em {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      font-size: 1.12em;
+      line-height: 0.96;
+      color: #F4F1EA;
+    }
+    .serif-em--ink {
+      color: var(--signal-deep);
+    }
+
+    /* Live Mechanical Logo Reticle */
+    .brand-lock svg .reticle-ring {
+      transform-origin: 32px 32px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .brand-lock svg .reticle-core {
+      transform-origin: 32px 32px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .brand-lock:hover svg .reticle-ring {
+      transform: rotate(45deg);
+    }
+    .brand-lock:hover svg .reticle-core {
+      transform: scale(1.22);
+    }
+
+    /* Linear-style directional sheen + cursor spotlight on dark surfaces */
+    .spotlight-card {
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11), 0 18px 48px rgba(0, 0, 0, 0.34);
+    }
+    .spotlight-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 77, 28, 0.085),
+        transparent 62%
+      );
+      z-index: 2;
+    }
+    .spotlight-card:hover::after {
+      opacity: 1;
+    }
+    .spotlight-card > * {
+      position: relative;
+      z-index: 3;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    /* Live Financial-Terminal Signal Ticker under Nav */
+    .signal-ticker {
+      background: #07080B;
+      border-bottom: 1px solid rgba(244, 241, 234, 0.10);
+      width: 100%;
+      max-width: 100vw;
+      overflow: hidden;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 40;
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 44s linear infinite;
+      will-change: transform;
+    }
+    .signal-ticker:hover .ticker-track {
+      animation-play-state: paused;
+    }
+    .ticker-group {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-right: 28px;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.62);
+      white-space: nowrap;
+    }
+    .ticker-item strong { color: #F4F1EA; }
+    .ticker-item .t-sig { color: #FF6E47; }
+    .ticker-item .t-grn { color: #4ADE80; }
+    .ticker-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--signal);
+      flex-shrink: 0;
+    }
+    .ticker-dot--grn { background: #22C55E; }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Vertical Switcher inside Hero Signal Card */
+    .sc-vertical-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid rgba(244, 241, 234, 0.09);
+      flex-wrap: wrap;
+    }
+    .sc-v-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: rgba(244, 241, 234, 0.45);
+      text-transform: uppercase;
+    }
+    .sc-v-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sc-v-btn {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 4px;
+      border: 1px solid rgba(244, 241, 234, 0.14);
+      background: transparent;
+      color: rgba(244, 241, 234, 0.64);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .sc-v-btn:hover {
+      color: #F4F1EA;
+      border-color: rgba(244, 241, 234, 0.34);
+    }
+    .sc-v-btn.is-active {
+      background: rgba(255, 77, 28, 0.16);
+      border-color: #FF4D1C;
+      color: #FF7A55;
+    }
+
+    /* Signature Classified Redaction Reveal */
+    .redact-wrap {
+      position: relative;
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+    .redact-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #0A0B0E;
+      border-right: 3px solid #FF4D1C;
+      transform: scaleX(0);
+      transform-origin: right center;
+      pointer-events: none;
+    }
+    .redact-wrap.is-sweeping::after {
+      animation: redactSweep 0.38s cubic-bezier(0.77, 0, 0.18, 1) forwards;
+    }
+    @keyframes redactSweep {
+      0% { transform: scaleX(1); transform-origin: left center; }
+      45% { transform: scaleX(1); transform-origin: right center; }
+      100% { transform: scaleX(0); transform-origin: right center; }
+    }
+
+    /* Animated 3-Agent SVG Signal Pipeline (Vercel / Resend aesthetic) */
+    .pipeline-box {
+      margin-top: 44px;
+      background: var(--obsidian);
+      color: var(--paper);
+      border: 1px solid rgba(244, 241, 234, 0.13);
+      border-radius: 14px;
+      padding: 28px 30px 26px;
+      overflow: hidden;
+    }
+    .pipe-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid rgba(244, 241, 234, 0.10);
+      flex-wrap: wrap;
+    }
+    .pipe-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      color: #FF6E47;
+      text-transform: uppercase;
+    }
+    .pipe-meta {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(244, 241, 234, 0.50);
+      text-transform: uppercase;
+    }
+    .pipe-grid {
+      display: grid;
+      grid-template-columns: 230px 1fr 220px 1fr 240px;
+      align-items: center;
+      gap: 0;
+    }
+    .pipe-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pipe-node {
+      background: #14171F;
+      border: 1px solid rgba(244, 241, 234, 0.13);
+      border-radius: 8px;
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .pipe-node-k {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #FF6E47;
+      text-transform: uppercase;
+    }
+    .pipe-node-k--grn { color: #4ADE80; }
+    .pipe-node-t {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #F4F1EA;
+    }
+    .pipe-node-s {
+      font-size: 0.72rem;
+      color: rgba(244, 241, 234, 0.56);
+    }
+    .pipe-core {
+      background: #12151C;
+      border: 1.5px solid #FF4D1C;
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 0 36px rgba(255, 77, 28, 0.14);
+    }
+    .pipe-core-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      color: #F4F1EA;
+    }
+    .pipe-core-sub {
+      font-size: 0.74rem;
+      color: rgba(244, 241, 234, 0.62);
+      line-height: 1.3;
+    }
+    .pipe-svg {
+      width: 100%;
+      height: 186px;
+      display: block;
+    }
+    .pipe-beam {
+      stroke-dasharray: 18 140;
+      animation: beamFlow 2.6s linear infinite;
+    }
+    .pipe-beam--delay1 { animation-delay: -0.85s; }
+    .pipe-beam--delay2 { animation-delay: -1.7s; }
+    @keyframes beamFlow {
+      from { stroke-dashoffset: 158; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Realistic Monday 07:00 AM WhatsApp Arrival Banner */
+    .wa-arrival {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(244, 241, 234, 0.12);
+      border-left: 3px solid #22C55E;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .wa-av {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid rgba(244, 241, 234, 0.22);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .wa-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .wa-arr-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 3px;
+    }
+    .wa-arr-name {
+      font-size: 0.80rem;
+      font-weight: 700;
+      color: #F4F1EA;
+    }
+    .wa-arr-time {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #4ADE80;
+    }
+    .wa-arr-msg {
+      font-size: 0.76rem;
+      color: rgba(244, 241, 234, 0.72);
+      line-height: 1.35;
+    }
+
+    @media (max-width: 980px) {
+      .pipe-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .pipe-svg { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track, .pipe-beam, .redact-wrap.is-sweeping::after {
+        animation: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1725,12 +2121,12 @@
       <a href="#" class="brand-lock" aria-label="Los Infiltrados — Inicio">
         <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
           <rect x="4" y="4" width="56" height="56" rx="12" stroke="#F4F1EA" stroke-width="4.5"/>
-          <circle cx="32" cy="32" r="15" stroke="#F4F1EA" stroke-width="3.2" stroke-dasharray="6 5"/>
+          <circle class="reticle-ring" cx="32" cy="32" r="15" stroke="#F4F1EA" stroke-width="3.2" stroke-dasharray="6 5"/>
           <line x1="32" y1="8" x2="32" y2="20" stroke="#F4F1EA" stroke-width="3.2"/>
           <line x1="32" y1="44" x2="32" y2="56" stroke="#F4F1EA" stroke-width="3.2"/>
           <line x1="8" y1="32" x2="20" y2="32" stroke="#F4F1EA" stroke-width="3.2"/>
           <line x1="44" y1="32" x2="56" y2="32" stroke="#F4F1EA" stroke-width="3.2"/>
-          <circle cx="32" cy="32" r="6.5" fill="#FF4D1C"/>
+          <circle class="reticle-core" cx="32" cy="32" r="6.5" fill="#FF4D1C"/>
         </svg>
         <span class="brand-txt">LOS INFILTRADOS</span>
         <span class="brand-pill">.ai</span>
@@ -1765,6 +2161,26 @@
       <a class="btn btn-primary" style="width:100%;" href="#demo-gratis">Pedir Demo Gratis</a>
     </div>
   </header>
+  <!-- LIVE SIGNAL TICKER (BLOOMBERG-STYLE VERIFIED DETECTIONS) -->
+  <div class="signal-ticker" aria-label="Señales recientes detectadas por Los Infiltrados">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span class="ticker-item"><span class="ticker-dot"></span><strong>EXP-2026-W49</strong> · MÉRIDA INMOBILIARIO: <span class="t-sig">85 ANUNCIOS NUEVOS (7D)</span></span>
+        <span class="ticker-item"><span class="ticker-dot ticker-dot--grn"></span>RIVAL #3 · VIDEO ACTIVO <span class="t-grn">132 DÍAS SIN APAGAR</span></span>
+        <span class="ticker-item"><span class="ticker-dot ticker-dot--grn"></span>TEMOZÓN NORTE · CPC GOOGLE BAJÓ A <span class="t-grn">$17.69 MXN (+33% YoY)</span></span>
+        <span class="ticker-item"><span class="ticker-dot"></span>MONTEBELLO · NUEVA PROMO <span class="t-sig">3% DESC + AMUEBLADO (HACE 4D)</span></span>
+        <span class="ticker-item"><span class="ticker-dot ticker-dot--grn"></span>CLÍNICAS ESTÉTICAS MX · <span class="t-grn">ARBITRAJE SEARCH COMP 14/100</span></span>
+      </div>
+      <div class="ticker-group" aria-hidden="true">
+        <span class="ticker-item"><span class="ticker-dot"></span><strong>EXP-2026-W49</strong> · MÉRIDA INMOBILIARIO: <span class="t-sig">85 ANUNCIOS NUEVOS (7D)</span></span>
+        <span class="ticker-item"><span class="ticker-dot ticker-dot--grn"></span>RIVAL #3 · VIDEO ACTIVO <span class="t-grn">132 DÍAS SIN APAGAR</span></span>
+        <span class="ticker-item"><span class="ticker-dot ticker-dot--grn"></span>TEMOZÓN NORTE · CPC GOOGLE BAJÓ A <span class="t-grn">$17.69 MXN (+33% YoY)</span></span>
+        <span class="ticker-item"><span class="ticker-dot"></span>MONTEBELLO · NUEVA PROMO <span class="t-sig">3% DESC + AMUEBLADO (HACE 4D)</span></span>
+        <span class="ticker-item"><span class="ticker-dot ticker-dot--grn"></span>CLÍNICAS ESTÉTICAS MX · <span class="t-grn">ARBITRAJE SEARCH COMP 14/100</span></span>
+      </div>
+    </div>
+  </div>
+
 
   <main>
 
@@ -1780,7 +2196,7 @@
           </div>
 
           <h1 class="hero-h1">
-            Espía lo que sí le vende a tu competencia — <span class="accent-em">cada lunes a las 7 AM.</span>
+            Espía lo que <span class="serif-em">sí le vende</span> a tu competencia — <span class="accent-em">cada lunes a las 7 AM.</span>
           </h1>
 
           <p class="hero-sub">
@@ -1809,7 +2225,7 @@
         </div>
 
         <!-- LIVE SIGNAL CARD (HERO PROOF WIDGET) -->
-        <aside class="signal-card" aria-label="Comparativa en vivo de señales publicitarias">
+        <aside class="signal-card spotlight-card" aria-label="Comparativa en vivo de señales publicitarias">
           <div class="sc-header">
             <div class="sc-title">
               <span class="live-dot" aria-hidden="true"></span>
@@ -1821,20 +2237,30 @@
             </div>
           </div>
 
+          <!-- INTERACTIVE VERTICAL SWITCHER (LIVE PRODUCT DEMO) -->
+          <div class="sc-vertical-bar">
+            <span class="sc-v-label">Simular vertical:</span>
+            <div class="sc-v-pills" role="group" aria-label="Elegir vertical de demostración">
+              <button type="button" class="sc-v-btn is-active" data-vertical="inmo">Inmobiliaria</button>
+              <button type="button" class="sc-v-btn" data-vertical="clinicas">Clínicas</button>
+              <button type="button" class="sc-v-btn" data-vertical="b2b">Agencias / B2B</button>
+            </div>
+          </div>
+
           <div class="sc-body">
             <!-- PANEL 1: META ADS LONGEVITY -->
             <div class="sc-panel is-active" id="sc-panel-meta" role="tabpanel">
               <div class="sc-row sc-row--unproven">
                 <div class="sc-row-top">
                   <span class="sc-badge sc-badge--warn">SIN COMPROBAR</span>
-                  <span class="sc-meta">RIVALES A–E · ÚLTIMOS 7 DÍAS</span>
+                  <span class="sc-meta" id="scMetaUnp">RIVALES A–E · ÚLTIMOS 7 DÍAS</span>
                 </div>
                 <div class="sc-metric-line">
-                  <span class="sc-big-num sc-big-num--sig">85</span>
-                  <span class="sc-metric-label">lanzamientos nuevos en 7d (79.4%)</span>
+                  <span class="redact-wrap"><span class="sc-big-num sc-big-num--sig" id="scNumUnp">85</span></span>
+                  <span class="sc-metric-label" id="scLblUnp">lanzamientos nuevos en 7d (79.4%)</span>
                 </div>
                 <div class="sc-bar-track" aria-hidden="true">
-                  <div class="sc-bar-fill-sig" style="width: 79.4%;"></div>
+                  <div class="sc-bar-fill-sig" id="scBarUnp" style="width: 79.4%; transition: width 0.55s cubic-bezier(0.22,1,0.36,1);"></div>
                 </div>
                 <p class="sc-note">
                   Ruido de temporada. Lanzar volumen masivo no prueba rentabilidad: la mayoría se apaga antes de cumplir 14 días.
@@ -1844,13 +2270,13 @@
               <div class="sc-row sc-row--proven">
                 <div class="sc-row-top">
                   <span class="sc-badge sc-badge--green">COMPROBADO · GANADOR</span>
-                  <span class="sc-meta">RIVAL C · VIDEO CRUDO + DM</span>
+                  <span class="sc-meta" id="scMetaPrv">RIVAL C · VIDEO CRUDO + DM</span>
                 </div>
                 <div class="sc-metric-line">
-                  <span class="sc-big-num sc-big-num--grn">132d</span>
-                  <span class="sc-metric-label">activo sin apagarse (3 variantes)</span>
+                  <span class="redact-wrap"><span class="sc-big-num sc-big-num--grn" id="scNumPrv">132d</span></span>
+                  <span class="sc-metric-label" id="scLblPrv">activo sin apagarse (3 variantes)</span>
                 </div>
-                <div class="sc-quote">“Hagamos matemáticas…”</div>
+                <div class="redact-wrap" style="display:block;"><div class="sc-quote" id="scQuotePrv">“Hagamos matemáticas…”</div></div>
                 <p class="sc-note">
                   Nadie paga 4 meses seguidos por un anuncio que no imprime leads rentables. Te decimos exactamente qué hook, formato y funnel replicar.
                 </p>
@@ -1865,8 +2291,8 @@
                   <span class="sc-meta">GOOGLE ADS MX · DEMANDA EN CAÍDA</span>
                 </div>
                 <div class="sc-metric-line">
-                  <span class="sc-big-num sc-big-num--sig">98/100</span>
-                  <span class="sc-metric-label">“lotes residenciales merida” (−67% YoY)</span>
+                  <span class="redact-wrap"><span class="sc-big-num sc-big-num--sig" id="scGNumBad">98/100</span></span>
+                  <span class="sc-metric-label" id="scGLblBad">“lotes residenciales merida” (−67% YoY)</span>
                 </div>
                 <div class="sc-bar-track" aria-hidden="true">
                   <div class="sc-bar-fill-sig" style="width: 98%;"></div>
@@ -1882,10 +2308,10 @@
                   <span class="sc-meta">ALTA INTENCIÓN · BAJA COMPETENCIA</span>
                 </div>
                 <div class="sc-metric-line">
-                  <span class="sc-big-num sc-big-num--grn">9/100</span>
-                  <span class="sc-metric-label">“privadas en merida” (+23% YoY)</span>
+                  <span class="redact-wrap"><span class="sc-big-num sc-big-num--grn" id="scGNumGood">9/100</span></span>
+                  <span class="sc-metric-label" id="scGLblGood">“privadas en merida” (+23% YoY)</span>
                 </div>
-                <div class="sc-quote">“casas en venta merida norte” → +50% YoY · $12.77 MXN CPC</div>
+                <div class="sc-quote" id="scGQuote">“departamentos en temozon norte” → +33% YoY · $17.69 MXN CPC</div>
                 <p class="sc-note">
                   Huecos verificados directo en Google Keyword Planner (MXN) para capturar compradores reales sin entrar en guerras de descuentos.
                 </p>
@@ -1909,7 +2335,7 @@
         <div class="section-head">
           <div>
             <div class="eyebrow">01 · LA TESIS OPERATIVA</div>
-            <h2 class="section-title">Lo nuevo son pruebas. La longevidad es dinero.</h2>
+            <h2 class="section-title">Lo nuevo son pruebas. La longevidad es <span class="serif-em serif-em--ink">dinero.</span></h2>
             <p class="section-sub">
               Tus competidores gastan miles de pesos cada mes probando ángulos publicitarios. Nosotros filtramos el ruido y te entregamos solo lo que ya demostraron que sí convierte.
             </p>
@@ -1954,6 +2380,84 @@
             <div class="thesis-stat">VIGILANCIA: PRECIOS, OFERTAS Y LANZAMIENTOS</div>
           </article>
         </div>
+
+        <!-- ANIMATED 3-AGENT SIGNAL PIPELINE (VERCEL / RESEND STYLE) -->
+        <div class="pipeline-box spotlight-card" aria-label="Arquitectura automatizada de agentes Los Infiltrados">
+          <div class="pipe-head">
+            <span class="pipe-kicker">ARQUITECTURA EN PILOTO AUTOMÁTICO · DOMINGO 23:00 → LUNES 07:00 AM</span>
+            <span class="pipe-meta">0 HORAS DE TU EQUIPO · 100% VERIFICADO</span>
+          </div>
+
+          <div class="pipe-grid">
+            <div class="pipe-col">
+              <div class="pipe-node">
+                <span class="pipe-node-k">AGENTE 01</span>
+                <span class="pipe-node-t">Meta Ads Library</span>
+                <span class="pipe-node-s">Longevidad, hooks y funnels</span>
+              </div>
+              <div class="pipe-node">
+                <span class="pipe-node-k pipe-node-k--grn">AGENTE 02</span>
+                <span class="pipe-node-t">Google Search MXN</span>
+                <span class="pipe-node-s">CPC real, saturación y YoY</span>
+              </div>
+              <div class="pipe-node">
+                <span class="pipe-node-k">AGENTE 03 · PRO</span>
+                <span class="pipe-node-t">Portales &amp; Landings</span>
+                <span class="pipe-node-s">Precios, promos y lanzamientos</span>
+              </div>
+            </div>
+
+            <svg class="pipe-svg" viewBox="0 0 120 186" fill="none" aria-hidden="true">
+              <path d="M0 30 C56 30, 56 93, 120 93" stroke="rgba(244,241,234,0.14)" stroke-width="1.5"/>
+              <path d="M0 93 L120 93" stroke="rgba(244,241,234,0.14)" stroke-width="1.5"/>
+              <path d="M0 156 C56 156, 56 93, 120 93" stroke="rgba(244,241,234,0.14)" stroke-width="1.5"/>
+              <path class="pipe-beam" d="M0 30 C56 30, 56 93, 120 93" stroke="#FF4D1C" stroke-width="2.2" stroke-linecap="round"/>
+              <path class="pipe-beam pipe-beam--delay1" d="M0 93 L120 93" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round"/>
+              <path class="pipe-beam pipe-beam--delay2" d="M0 156 C56 156, 56 93, 120 93" stroke="#FF4D1C" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+
+            <div class="pipe-core">
+              <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="56" height="56" rx="12" stroke="#F4F1EA" stroke-width="3.6"/>
+                <circle cx="32" cy="32" r="15" stroke="#F4F1EA" stroke-width="2.8" stroke-dasharray="6 5"/>
+                <line x1="32" y1="9" x2="32" y2="20" stroke="#F4F1EA" stroke-width="2.8"/>
+                <line x1="32" y1="44" x2="32" y2="55" stroke="#F4F1EA" stroke-width="2.8"/>
+                <line x1="9" y1="32" x2="20" y2="32" stroke="#F4F1EA" stroke-width="2.8"/>
+                <line x1="44" y1="32" x2="55" y2="32" stroke="#F4F1EA" stroke-width="2.8"/>
+                <circle cx="32" cy="32" r="6.5" fill="#FF4D1C"/>
+              </svg>
+              <div class="pipe-core-title">MOTOR LOS INFILTRADOS</div>
+              <div class="pipe-core-sub">Filtra ruido, cruza evidencias y redacta contraataques</div>
+            </div>
+
+            <svg class="pipe-svg" viewBox="0 0 120 186" fill="none" aria-hidden="true">
+              <path d="M0 93 C64 93, 64 30, 120 30" stroke="rgba(244,241,234,0.14)" stroke-width="1.5"/>
+              <path d="M0 93 L120 93" stroke="rgba(244,241,234,0.14)" stroke-width="1.5"/>
+              <path d="M0 93 C64 93, 64 156, 120 156" stroke="rgba(244,241,234,0.14)" stroke-width="1.5"/>
+              <path class="pipe-beam pipe-beam--delay1" d="M0 93 C64 93, 64 30, 120 30" stroke="#F4F1EA" stroke-width="2.2" stroke-linecap="round"/>
+              <path class="pipe-beam pipe-beam--delay2" d="M0 93 L120 93" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round"/>
+              <path class="pipe-beam" d="M0 93 C64 93, 64 156, 120 156" stroke="#FF4D1C" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+
+            <div class="pipe-col">
+              <div class="pipe-node">
+                <span class="pipe-node-k">07:00 AM · PDF</span>
+                <span class="pipe-node-t">Expediente Editorial</span>
+                <span class="pipe-node-s">4 págs + capturas reales</span>
+              </div>
+              <div class="pipe-node">
+                <span class="pipe-node-k pipe-node-k--grn">07:00 AM · AUDIO</span>
+                <span class="pipe-node-t">Nota de Voz 03:05</span>
+                <span class="pipe-node-s">Resumen directo a WhatsApp</span>
+              </div>
+              <div class="pipe-node">
+                <span class="pipe-node-k">07:00 AM · ACCIÓN</span>
+                <span class="pipe-node-t">5 Guiones Listos</span>
+                <span class="pipe-node-s">Hooks 0–3s para junta 9 AM</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1965,7 +2469,7 @@
         <div class="section-head">
           <div>
             <div class="eyebrow">02 · ENTREGABLE REAL · CERO HUMO</div>
-            <h2 class="section-title">Qué recibes cada Lunes 07:00 AM</h2>
+            <h2 class="section-title">Qué recibes cada <span class="serif-em serif-em--ink">Lunes 07:00 AM</span></h2>
             <p class="section-sub">
               Explora las 4 páginas reales de nuestro <strong>Expediente #01 (Sector Inmobiliario Mérida)</strong>, escucha el audio ejecutivo de 3 minutos y revisa los guiones que tu equipo puede grabar el mismo lunes.
             </p>
@@ -2039,7 +2543,7 @@
         <!-- COMPANION DELIVERY: AUDIO 3 MIN + 5 READY SCRIPTS -->
         <div class="companion-grid">
           <!-- REAL PLAYABLE WHATSAPP AUDIO CARD -->
-          <div class="audio-card">
+          <div class="audio-card spotlight-card">
             <div>
               <div class="audio-kicker">
                 <span>NOTA DE VOZ EJECUTIVA · WHATSAPP</span>
@@ -2052,6 +2556,20 @@
             </div>
 
             <div>
+              <div class="wa-arrival" aria-label="Simulación de entrega lunes 7 AM en WhatsApp">
+                <div class="wa-av">
+                  <img src="./assets/brand/avatar-losinfiltrados-1024.png" alt="Los Infiltrados WhatsApp" />
+                </div>
+                <div style="flex:1; min-width:0;">
+                  <div class="wa-arr-top">
+                    <span class="wa-arr-name">Los Infiltrados · WhatsApp</span>
+                    <span class="wa-arr-time">LUNES · 07:00 AM</span>
+                  </div>
+                  <div class="wa-arr-msg">
+                    Buenos días. Listo tu <strong>EXP-2026-W49.pdf</strong> (653 KB) + nota de voz de 3 min y 5 guiones para la junta de las 9:00 AM.
+                  </div>
+                </div>
+              </div>
               <div class="wa-player">
                 <button class="wa-play-btn" id="audioPlayBtn" aria-label="Reproducir audio ejecutivo de muestra">
                   <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -2249,7 +2767,7 @@
           </article>
 
           <!-- PLAN 2: RADAR PRO (FEATURED OBSIDIAN) -->
-          <article class="plan-card plan-card--featured">
+          <article class="plan-card plan-card--featured spotlight-card">
             <div class="plan-top">
               <h3 class="plan-name">Radar Pro</h3>
               <span class="plan-badge">RECOMENDADO</span>
@@ -2374,7 +2892,7 @@
           </div>
         </div>
 
-        <div class="form-card">
+        <div class="form-card spotlight-card">
           <form id="demoForm" novalidate>
             <div class="form-grid-2">
               <div class="field" data-field="nombre">
@@ -2535,12 +3053,12 @@
           <a href="#" class="brand-lock" aria-label="Los Infiltrados">
             <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
               <rect x="4" y="4" width="56" height="56" rx="12" stroke="#F4F1EA" stroke-width="4.5"/>
-              <circle cx="32" cy="32" r="15" stroke="#F4F1EA" stroke-width="3.2" stroke-dasharray="6 5"/>
+              <circle class="reticle-ring" cx="32" cy="32" r="15" stroke="#F4F1EA" stroke-width="3.2" stroke-dasharray="6 5"/>
               <line x1="32" y1="8" x2="32" y2="20" stroke="#F4F1EA" stroke-width="3.2"/>
               <line x1="32" y1="44" x2="32" y2="56" stroke="#F4F1EA" stroke-width="3.2"/>
               <line x1="8" y1="32" x2="20" y2="32" stroke="#F4F1EA" stroke-width="3.2"/>
               <line x1="44" y1="32" x2="56" y2="32" stroke="#F4F1EA" stroke-width="3.2"/>
-              <circle cx="32" cy="32" r="6.5" fill="#FF4D1C"/>
+              <circle class="reticle-core" cx="32" cy="32" r="6.5" fill="#FF4D1C"/>
             </svg>
             <span class="brand-txt">LOS INFILTRADOS</span>
             <span class="brand-pill">.ai</span>
@@ -2590,6 +3108,113 @@
     const WHATSAPP_NUMBER = '5219991229634';
 
     (function () {
+
+      /* ----------------------------------------------------------------------
+         CRAFT V2: CURSOR SPOTLIGHT + VERTICAL SWITCHER + REDACTION SWEEP
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll('.spotlight-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
+      });
+
+      const VERTICALS = {
+        inmo: {
+          metaUnp: 'RIVALES A–E · ÚLTIMOS 7 DÍAS',
+          numUnp: 85, suffixUnp: '',
+          lblUnp: 'lanzamientos nuevos en 7d (79.4%)',
+          barPct: 79.4,
+          metaPrv: 'RIVAL C · VIDEO CRUDO + DM',
+          numPrv: 132, suffixPrv: 'd',
+          lblPrv: 'activo sin apagarse (3 variantes)',
+          quotePrv: '“Hagamos matemáticas…”',
+          gBad: '98/100', gLblBad: '“lotes residenciales merida” (−67% YoY)',
+          gGood: '9/100', gLblGood: '“privadas en merida” (+23% YoY)',
+          gQuote: '“departamentos en temozon norte” → +33% YoY · $17.69 MXN CPC'
+        },
+        clinicas: {
+          metaUnp: '5 CLÍNICAS TOP MX · ÚLTIMOS 7 DÍAS',
+          numUnp: 48, suffixUnp: '',
+          lblUnp: 'promos nuevas de temporada (68%)',
+          barPct: 68,
+          metaPrv: 'CLÍNICA B · ANTES/DESPUÉS + WA',
+          numPrv: 114, suffixPrv: 'd',
+          lblPrv: 'activo sin apagarse (4 variantes)',
+          quotePrv: '“Lo que nadie te dice antes de ponerte armonización facial…”',
+          gBad: '94/100', gLblBad: '“botox precio cdmx” (saturación máxima)',
+          gGood: '14/100', gLblGood: '“bioestimulador colageno consulta” (+41% YoY)',
+          gQuote: '“clinica dermatologica estetica norte” → +38% YoY · $18.40 MXN CPC'
+        },
+        b2b: {
+          metaUnp: '5 COMPETIDORES B2B · ÚLTIMOS 7 DÍAS',
+          numUnp: 34, suffixUnp: '',
+          lblUnp: 'creativos de prueba nuevos (74%)',
+          barPct: 74,
+          metaPrv: 'RIVAL A · CASO REAL + DEMO',
+          numPrv: 96, suffixPrv: 'd',
+          lblPrv: 'activo sin apagarse (2 variantes)',
+          quotePrv: '“Auditamos 100 empresas y el 80% fuga dinero en el mismo punto…”',
+          gBad: '89/100', gLblBad: '“agencia marketing digital” (CPC inflado)',
+          gGood: '19/100', gLblGood: '“auditoria pauta meta b2b” (+52% YoY)',
+          gQuote: '“consultoria generacion leads b2b” → +44% YoY · $24.10 MXN CPC'
+        }
+      };
+
+      function animateCount(el, target, suffix) {
+        if (!el) return;
+        const startVal = 0;
+        const duration = 420;
+        const t0 = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - t0) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(startVal + (target - startVal) * eased) + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function triggerRedactSweep(container) {
+        if (!container) return;
+        container.querySelectorAll('.redact-wrap').forEach((wrap) => {
+          wrap.classList.remove('is-sweeping');
+          void wrap.offsetWidth;
+          wrap.classList.add('is-sweeping');
+          setTimeout(() => wrap.classList.remove('is-sweeping'), 440);
+        });
+      }
+
+      const vButtons = document.querySelectorAll('[data-vertical]');
+      const signalCard = document.querySelector('.signal-card');
+      vButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-vertical');
+          const d = VERTICALS[key];
+          if (!d) return;
+          vButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
+          const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+          setTxt('scMetaUnp', d.metaUnp);
+          setTxt('scLblUnp', d.lblUnp);
+          setTxt('scMetaPrv', d.metaPrv);
+          setTxt('scLblPrv', d.lblPrv);
+          setTxt('scQuotePrv', d.quotePrv);
+          setTxt('scGNumBad', d.gBad);
+          setTxt('scGLblBad', d.gLblBad);
+          setTxt('scGNumGood', d.gGood);
+          setTxt('scGLblGood', d.gLblGood);
+          setTxt('scGQuote', d.gQuote);
+          const bar = document.getElementById('scBarUnp');
+          if (bar) bar.style.width = d.barPct + '%';
+          animateCount(document.getElementById('scNumUnp'), d.numUnp, d.suffixUnp);
+          animateCount(document.getElementById('scNumPrv'), d.numPrv, d.suffixPrv);
+          triggerRedactSweep(signalCard);
+        });
+      });
+
+      // Hero proof metrics stay 100% readable at t=0; redaction sweep fires on vertical switch!
+
       /* ----------------------------------------------------------------------
          1. MOBILE NAVIGATION
          ---------------------------------------------------------------------- */
