@@ -1,0 +1,64 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#0A0C10"/>
+  <rect x="0" y="0" width="1200" height="6" fill="#FF4D1C"/>
+
+  <!-- Top-left Brand Lockup -->
+  <g transform="translate(68, 58)">
+    <g transform="scale(0.72)">
+      <rect x="4" y="4" width="56" height="56" rx="13" stroke="#F5F6F7" stroke-width="4.2"/>
+      <path d="M45.91 37.62 A15 15 0 0 1 37.62 45.91" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M26.38 45.91 A15 15 0 0 1 18.09 37.62" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M18.09 26.38 A15 15 0 0 1 26.38 18.09" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M37.62 18.09 A15 15 0 0 1 45.91 26.38" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="32" y1="10.5" x2="32" y2="20.5" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="32" y1="43.5" x2="32" y2="53.5" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="10.5" y1="32" x2="20.5" y2="32" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="43.5" y1="32" x2="53.5" y2="32" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="6.8" fill="#FF4D1C"/>
+    </g>
+    <text x="58" y="33" fill="#F5F6F7" font-family="Space Grotesk" font-weight="700" font-size="24" letter-spacing="1.4">LOS INFILTRADOS</text>
+    <rect x="284" y="8" width="48" height="30" rx="6" fill="#FF4D1C"/>
+    <text x="308" y="29" text-anchor="middle" fill="#0A0C10" font-family="Space Mono" font-weight="700" font-size="16">.ai</text>
+  </g>
+
+  <text x="68" y="206" fill="#F5F6F7" font-family="Space Grotesk" font-weight="700" font-size="66" letter-spacing="-1.5">Espía lo que</text>
+  <text x="68" y="280" fill="#FF4D1C" font-family="Space Grotesk" font-weight="700" font-size="66" letter-spacing="-1.5">sí le vende</text>
+  <text x="68" y="354" fill="#F5F6F7" font-family="Space Grotesk" font-weight="700" font-size="66" letter-spacing="-1.5">a tu competencia.</text>
+
+  <text x="68" y="416" fill="#F5F6F7" font-family="Aeonik" font-weight="500" font-size="22">Agentes de IA infiltrados en el mercado de tu competencia.</text>
+  <text x="68" y="450" fill="#B4BBC8" font-family="Aeonik" font-weight="400" font-size="20">PDF 4 págs + Audio 3 min + 5 guiones · Cada lunes 7 AM.</text>
+
+  <!-- CTA pill bottom left -->
+  <rect x="68" y="502" width="404" height="58" rx="8" fill="#FF4D1C"/>
+  <text x="270" y="538" text-anchor="middle" fill="#0A0C10" font-family="Space Grotesk" font-weight="700" font-size="21">losinfiltrados.com · Demo Gratis →</text>
+
+  <!-- Right Column: Proof Dossier Telemetry Card -->
+  <rect x="720" y="58" width="416" height="512" rx="12" fill="#11141B" stroke="#272C3A" stroke-width="2"/>
+  <rect x="720" y="58" width="416" height="52" rx="12" fill="#181C26"/>
+  <line x1="720" y1="110" x2="1136" y2="110" stroke="#272C3A" stroke-width="1.5"/>
+  <circle cx="748" cy="84" r="6" fill="#22C55E"/>
+  <text x="766" y="90" fill="#F5F6F7" font-family="Space Mono" font-weight="700" font-size="14" letter-spacing="0.6">RADAR SEMANAL · META + GOOGLE MXN</text>
+
+  <!-- Card 1: SIN COMPROBAR -->
+  <rect x="744" y="134" width="368" height="168" rx="8" fill="#181C26" stroke="#272C3A" stroke-width="1.5"/>
+  <rect x="764" y="154" width="144" height="28" rx="4" fill="#FF4D1C"/>
+  <text x="836" y="173" text-anchor="middle" fill="#0A0C10" font-family="Space Mono" font-weight="700" font-size="13">SIN COMPROBAR</text>
+  <text x="764" y="242" fill="#FF4D1C" font-family="Space Grotesk" font-weight="700" font-size="56">85</text>
+  <text x="850" y="228" fill="#F5F6F7" font-family="Aeonik" font-weight="700" font-size="19">lanzamientos 7d</text>
+  <text x="850" y="252" fill="#B4BBC8" font-family="Aeonik" font-weight="400" font-size="16">Ruido de pruebas (79.4%)</text>
+  <rect x="764" y="274" width="328" height="8" rx="4" fill="#272C3A"/>
+  <rect x="764" y="274" width="260" height="8" rx="4" fill="#FF4D1C"/>
+
+  <!-- Card 2: COMPROBADO -->
+  <rect x="744" y="322" width="368" height="172" rx="8" fill="#181C26" stroke="#22C55E" stroke-width="1.5"/>
+  <rect x="764" y="342" width="194" height="28" rx="4" fill="#22C55E"/>
+  <text x="861" y="361" text-anchor="middle" fill="#0A0C10" font-family="Space Mono" font-weight="700" font-size="13">COMPROBADO · GANADOR</text>
+  <text x="764" y="432" fill="#4ADE80" font-family="Space Grotesk" font-weight="700" font-size="54">132d</text>
+  <text x="904" y="418" fill="#F5F6F7" font-family="Aeonik" font-weight="700" font-size="19">sin apagarse</text>
+  <text x="904" y="442" fill="#B4BBC8" font-family="Aeonik" font-weight="400" font-size="16">Hook + funnel verificado</text>
+  <text x="764" y="474" fill="#4ADE80" font-family="Space Mono" font-weight="700" font-size="13">GOOGLE MXN: $17.69 vs $89.71 CPC</text>
+
+  <!-- Footer meta inside right card -->
+  <text x="744" y="538" fill="#B4BBC8" font-family="Space Mono" font-weight="400" font-size="12">FUENTES PÚBLICAS · CERO ACCESOS</text>
+  <text x="1112" y="538" text-anchor="end" fill="#F5F6F7" font-family="Space Mono" font-weight="700" font-size="12">LUN 07:00 AM</text>
+</svg>

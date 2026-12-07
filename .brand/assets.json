@@ -1,0 +1,22 @@
+{
+  "brand": "Los Infiltrados",
+  "version": "2.0.0",
+  "logos": {
+    "favicon": "favicon.svg",
+    "avatar_svg": ".brand/logos/avatar-1024.svg",
+    "avatar_png": "assets/brand/avatar-losinfiltrados-1024.png",
+    "lockup_dark_svg": ".brand/logos/logo-dark.svg",
+    "lockup_light_svg": ".brand/logos/logo-light.svg",
+    "lockup_dark_png": "assets/brand/logo-dark.png",
+    "lockup_light_png": "assets/brand/logo-light.png"
+  },
+  "mascot": {
+    "svg": "assets/brand/mascota-infiltrados.svg",
+    "sticker_png_1024": "assets/brand/mascota-sticker-1024.png",
+    "web_png_520": "assets/brand/mascota-infiltrados.png"
+  },
+  "social": {
+    "og_svg": ".brand/logos/og-image.svg",
+    "og_png_1200x630": "assets/brand/og-image.png"
+  }
+}

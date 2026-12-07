@@ -1,0 +1,21 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1024" height="1024" fill="#0A0C10"/>
+  <!-- Subtle architectural border ring optimized for circular IG/WhatsApp crop -->
+  <circle cx="512" cy="512" r="446" stroke="#272C3A" stroke-width="3"/>
+  <!-- Outer precision squircle -->
+  <rect x="262" y="262" width="500" height="500" rx="116" fill="#11141B" stroke="#F5F6F7" stroke-width="32"/>
+  <!-- 4 mathematically symmetrical reticle arcs (r=144 around 512,512) -->
+  <path d="M645.5 565.9 A144 144 0 0 1 565.9 645.5" stroke="#F5F6F7" stroke-width="24" stroke-linecap="round"/>
+  <path d="M458.1 645.5 A144 144 0 0 1 378.5 565.9" stroke="#F5F6F7" stroke-width="24" stroke-linecap="round"/>
+  <path d="M378.5 458.1 A144 144 0 0 1 458.1 378.5" stroke="#F5F6F7" stroke-width="24" stroke-linecap="round"/>
+  <path d="M565.9 378.5 A144 144 0 0 1 645.5 458.1" stroke="#F5F6F7" stroke-width="24" stroke-linecap="round"/>
+  <!-- 4 cardinal crosshair ticks -->
+  <line x1="512" y1="316" x2="512" y2="404" stroke="#F5F6F7" stroke-width="26" stroke-linecap="round"/>
+  <line x1="512" y1="620" x2="512" y2="708" stroke="#F5F6F7" stroke-width="26" stroke-linecap="round"/>
+  <line x1="316" y1="512" x2="404" y2="512" stroke="#F5F6F7" stroke-width="26" stroke-linecap="round"/>
+  <line x1="620" y1="512" x2="708" y2="512" stroke="#F5F6F7" stroke-width="26" stroke-linecap="round"/>
+  <!-- Signal Vermilion target core -->
+  <circle cx="512" cy="512" r="64" fill="#FF4D1C"/>
+  <!-- Crisp inner glint -->
+  <circle cx="494" cy="494" r="13" fill="#F5F6F7" fill-opacity="0.28"/>
+</svg>

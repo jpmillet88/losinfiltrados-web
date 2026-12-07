@@ -1,0 +1,18 @@
+<svg width="620" height="120" viewBox="0 0 620 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="620" height="120" rx="16" fill="#F5F6F7"/>
+  <g transform="translate(26, 24) scale(1.125)">
+    <rect x="4" y="4" width="56" height="56" rx="13" stroke="#0A0C10" stroke-width="4.2"/>
+    <path d="M45.91 37.62 A15 15 0 0 1 37.62 45.91" stroke="#0A0C10" stroke-width="3.1" stroke-linecap="round"/>
+    <path d="M26.38 45.91 A15 15 0 0 1 18.09 37.62" stroke="#0A0C10" stroke-width="3.1" stroke-linecap="round"/>
+    <path d="M18.09 26.38 A15 15 0 0 1 26.38 18.09" stroke="#0A0C10" stroke-width="3.1" stroke-linecap="round"/>
+    <path d="M37.62 18.09 A15 15 0 0 1 45.91 26.38" stroke="#0A0C10" stroke-width="3.1" stroke-linecap="round"/>
+    <line x1="32" y1="10.5" x2="32" y2="20.5" stroke="#0A0C10" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="32" y1="43.5" x2="32" y2="53.5" stroke="#0A0C10" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="10.5" y1="32" x2="20.5" y2="32" stroke="#0A0C10" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="43.5" y1="32" x2="53.5" y2="32" stroke="#0A0C10" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="32" cy="32" r="6.8" fill="#FF4D1C"/>
+  </g>
+  <text x="116" y="75" fill="#0A0C10" font-family="Space Grotesk" font-weight="700" font-size="44" letter-spacing="1.2">LOS INFILTRADOS</text>
+  <rect x="514" y="38" width="76" height="44" rx="8" fill="#FF4D1C"/>
+  <text x="552" y="69" text-anchor="middle" fill="#0A0C10" font-family="Space Mono" font-weight="700" font-size="25">.ai</text>
+</svg>
