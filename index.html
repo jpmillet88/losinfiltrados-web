@@ -1152,7 +1152,7 @@
           </div>
 
           <h1 class="hero-h1" id="heroH1">Escucha lo que tu competencia hace (y tu agencia no te dice).</h1>
-          <p class="hero-sub">Recibe en tu WhatsApp un audio de 3 min + PDF sobre tu negocio y tus rivales. Cero accesos. Cero software.</p>
+          <p class="hero-sub">En tu WhatsApp: un audio de 3 min + PDF sobre tu negocio y tus rivales. Cero accesos. Cero software.</p>
 
           <!-- WHATSAPP VOICE NOTE INTERACTIVE PLAYER -->
           <div class="wa-card" id="waCard">
@@ -1229,7 +1229,7 @@
     <section class="section" id="producto">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-h2">Por qué los dueños lo escuchan antes de cada junta.</h2>
+          <h2 class="section-h2">Por qué los dueños escuchan nuestros audios.</h2>
         </div>
 
         <div class="proof-cards">
@@ -1299,22 +1299,38 @@
             </div>
 
             <form id="demoForm" novalidate>
+              <div class="field" data-field="nombre">
+                <label for="nombre">Tu nombre</label>
+                <input id="nombre" name="nombre" type="text" placeholder="Ej. Carlos / Ana / Roberto" autocomplete="name" required />
+                <span class="field-error">Escribe tu nombre.</span>
+              </div>
+
               <div class="field" data-field="negocio">
-                <label for="negocio">Tu negocio</label>
-                <input id="negocio" name="negocio" type="text" placeholder="Ej. Clínica Derma / Solar Mérida / Mi Restaurante" autocomplete="organization" required />
+                <label for="negocio">Nombre de tu negocio</label>
+                <input id="negocio" name="negocio" type="text" placeholder="Ej. Café Alba / Torre Norte / Clínica Derma" autocomplete="organization" required />
                 <span class="field-error">Escribe el nombre de tu negocio.</span>
+              </div>
+
+              <div class="field" data-field="subnicho">
+                <label for="subnicho">Tipo de negocio y sub-nicho</label>
+                <input id="subnicho" name="subnicho" type="text" placeholder="Ej. Restaurante de desayunos, Inmobiliaria deptos 2 recámaras..." required />
+                <span class="field-error">Indica tu giro y sub-nicho exacto.</span>
               </div>
 
               <div class="field" data-field="ciudad">
                 <label for="ciudad">Tu ciudad</label>
-                <input id="ciudad" name="ciudad" type="text" placeholder="Ej. Mérida, Monterrey, GDL..." autocomplete="address-level2" required />
+                <input id="ciudad" name="ciudad" type="text" placeholder="Ej. Mérida, Monterrey, Guadalajara..." autocomplete="address-level2" required />
                 <span class="field-error">Escribe tu ciudad o plaza.</span>
               </div>
 
               <div class="field" data-field="competidores">
-                <label for="competidores">1 a 3 competidores</label>
-                <input id="competidores" name="competidores" type="text" placeholder="Ej. Rival 1, Rival 2" required />
-                <span class="field-error">Indica al menos 1 competidor.</span>
+                <label for="comp1">3 competidores</label>
+                <div style="display:grid;gap:10px;">
+                  <input id="comp1" name="comp1" type="text" placeholder="Competidor 1 (obligatorio)" required />
+                  <input id="comp2" name="comp2" type="text" placeholder="Competidor 2 (obligatorio)" required />
+                  <input id="comp3" name="comp3" type="text" placeholder="Competidor 3 (obligatorio)" required />
+                </div>
+                <span class="field-error">Escribe tus 3 competidores directos.</span>
               </div>
 
               <button type="submit" class="btn btn-primary btn-lg form-submit">Recibir mi audio gratis por WhatsApp →</button>
@@ -1366,7 +1382,7 @@
                 </li>
                 <li>
                   <svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>5 jugadas para junta 9 AM</span>
+                  <span>5 jugadas listas para tu junta</span>
                 </li>
                 <li>
                   <svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1378,7 +1394,7 @@
             <div>
               <label class="bump-box" for="orderBumpCheck">
                 <input type="checkbox" id="orderBumpCheck" />
-                <span><strong>+$19 USD</strong> Playbook Junta 9 AM</span>
+                <span><strong>+$19 USD</strong> Playbook de Juntas</span>
               </label>
               <a
                 id="expressStripeBtn"
@@ -1542,7 +1558,7 @@
 
             <details class="faq-item">
               <summary>
-                <span>¿Cómo funciona la Garantía Lunes 9 AM?</span>
+                <span>¿Cómo funciona la Garantía sin riesgo?</span>
                 <span class="faq-plus" aria-hidden="true">+</span>
               </summary>
               <div class="faq-body">Cancela en 1 clic, sin plazos forzosos. Si tu primer expediente no revela ventaja medible, devolvemos el 100%.</div>
@@ -1823,20 +1839,31 @@
         if (e.key === 'ArrowRight') showLightboxPage(currentPage < 4 ? currentPage + 1 : 1);
       });
 
-      /* 5. ULTRA-FRICTIONLESS 3-FIELD WHATSAPP FORM + LEAD PIXEL */
+      /* 5. CLEAR 5-FIELD WHATSAPP FORM + LEAD PIXEL */
       const demoForm = document.getElementById('demoForm');
       const confirmBox = document.getElementById('confirmBox');
       const confirmPreview = document.getElementById('confirmPreview');
       const waLaunchBtn = document.getElementById('waLaunchBtn');
       const editFormBtn = document.getElementById('editFormBtn');
-      const FIELDS = ['negocio', 'ciudad', 'competidores'];
+      const SIMPLE_FIELDS = ['nombre', 'negocio', 'subnicho', 'ciudad'];
+      const COMP_IDS = ['comp1', 'comp2', 'comp3'];
 
-      FIELDS.forEach((id) => {
+      SIMPLE_FIELDS.forEach((id) => {
         const input = document.getElementById(id);
         if (input) {
           input.addEventListener('input', () => {
             const wrap = demoForm.querySelector('[data-field="' + id + '"]');
             if (wrap && input.value.trim()) wrap.classList.remove('has-error');
+          });
+        }
+      });
+      COMP_IDS.forEach((id) => {
+        const input = document.getElementById(id);
+        if (input) {
+          input.addEventListener('input', () => {
+            const allOk = COMP_IDS.every((cid) => document.getElementById(cid).value.trim().length > 0);
+            const wrap = demoForm.querySelector('[data-field="competidores"]');
+            if (wrap && allOk) wrap.classList.remove('has-error');
           });
         }
       });
@@ -1846,7 +1873,7 @@
         let valid = true;
         let firstInvalid = null;
 
-        FIELDS.forEach((id) => {
+        SIMPLE_FIELDS.forEach((id) => {
           const input = document.getElementById(id);
           const wrap = demoForm.querySelector('[data-field="' + id + '"]');
           const ok = input && input.value.trim().length > 0;
@@ -1856,6 +1883,17 @@
             if (!firstInvalid) firstInvalid = input;
           }
         });
+
+        const compInputs = COMP_IDS.map((cid) => document.getElementById(cid));
+        const compsOk = compInputs.every((inp) => inp && inp.value.trim().length > 0);
+        const compWrap = demoForm.querySelector('[data-field="competidores"]');
+        if (compWrap) compWrap.classList.toggle('has-error', !compsOk);
+        if (!compsOk) {
+          valid = false;
+          const missingComp = compInputs.find((inp) => !inp || !inp.value.trim());
+          if (!firstInvalid && missingComp) firstInvalid = missingComp;
+        }
+
         if (!valid) {
           if (firstInvalid) firstInvalid.focus();
           return;
@@ -1864,9 +1902,13 @@
         const msg = [
           'Hola Los Infiltrados, quiero mi audio + expediente gratis:',
           '',
+          '• Mi nombre: ' + document.getElementById('nombre').value.trim(),
           '• Mi negocio: ' + document.getElementById('negocio').value.trim(),
+          '• Giro y sub-nicho: ' + document.getElementById('subnicho').value.trim(),
           '• Ciudad: ' + document.getElementById('ciudad').value.trim(),
-          '• Competidores: ' + document.getElementById('competidores').value.trim()
+          '• Competidor 1: ' + document.getElementById('comp1').value.trim(),
+          '• Competidor 2: ' + document.getElementById('comp2').value.trim(),
+          '• Competidor 3: ' + document.getElementById('comp3').value.trim()
         ].join('\n');
 
         if (typeof window.fbq === 'function') {
@@ -1892,7 +1934,7 @@
       /* 6. 1-CLICK SHARE TO PARTNER / DIRECTOR */
       document.getElementById('shareBossBtn').addEventListener('click', () => {
         const shareText = [
-          'Escucha esto (https://losinfiltrados.com) — cada lunes 7 AM te mandan por WhatsApp un audio de 3 min + PDF sobre fugas de tu negocio y qué le vende a tu competencia.',
+          'Escucha esto (https://losinfiltrados.com) — te mandan por WhatsApp un audio de 3 min + PDF sobre fugas de tu negocio y qué le vende a tu competencia.',
           'Te regalan el primero gratis con 3 rivales, sin accesos ni tarjeta. ¿Lo probamos?'
         ].join('\n\n');
         window.open('https://wa.me/?text=' + encodeURIComponent(shareText), '_blank', 'noopener,noreferrer');
@@ -1908,7 +1950,7 @@
           expressPrice.textContent = '$58';
           expressBtn.href = PAYMENT_LINKS.express58;
           expressBtn.textContent = 'Pedir Express + Playbook ($58) →';
-          expressBtn.setAttribute('data-stripe-plan', 'Express Hoy + Playbook Junta 9 AM');
+          expressBtn.setAttribute('data-stripe-plan', 'Express Hoy + Playbook de Juntas');
           expressBtn.setAttribute('data-stripe-value', '58');
         } else {
           expressPrice.textContent = '$39';
@@ -1936,7 +1978,7 @@
       /* 8. HERO CTA FOCUS ON FORM */
       document.getElementById('heroCta').addEventListener('click', () => {
         setTimeout(() => {
-          const firstField = document.getElementById('negocio');
+          const firstField = document.getElementById('nombre');
           if (firstField) firstField.focus({ preventScroll: true });
         }, 450);
       });
