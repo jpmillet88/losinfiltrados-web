@@ -2,18 +2,19 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LOS INFILTRADOS .ai — Audio de inteligencia competitiva cada lunes 7 AM</title>
-  <meta name="description" content="Cada lunes 7 AM en tu WhatsApp: un audio de 3 min + PDF sobre las fugas de tu negocio y lo que sí le vende a tu competencia. Cero accesos. Cero software." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>LOS INFILTRADOS .ai — Audio de inteligencia competitiva en tu WhatsApp</title>
+  <meta name="description" content="En tu WhatsApp: un audio de 3 min + PDF sobre las fugas de tu negocio y lo que sí le vende a tu competencia. Cero accesos. Cero software." />
   <meta property="og:title" content="LOS INFILTRADOS .ai — Escucha lo que tu competencia hace (y tu agencia no te dice)" />
-  <meta property="og:description" content="Cada lunes 7 AM en tu WhatsApp: audio de 3 min + PDF de 4 páginas sobre tu negocio y tus rivales. Pruébalo gratis hoy." />
+  <meta property="og:description" content="En tu WhatsApp: audio de 3 min + PDF de 4 páginas sobre tu negocio y tus rivales. Pruébalo gratis hoy." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://losinfiltrados.com" />
   <meta property="og:image" content="https://losinfiltrados.com/assets/brand/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="LOS INFILTRADOS .ai — Audio ejecutivo de tu mercado cada lunes 7 AM" />
+  <meta name="twitter:title" content="LOS INFILTRADOS .ai — Audio ejecutivo de tu mercado en tu WhatsApp" />
   <meta name="twitter:description" content="Un audio de 3 min + PDF sobre tu negocio y tus rivales directo en WhatsApp. Cero accesos." />
   <meta name="twitter:image" content="https://losinfiltrados.com/assets/brand/og-image.png" />
   <meta name="theme-color" content="#0A0C10" />
@@ -115,21 +116,32 @@
     }
     html {
       scroll-behavior: smooth;
-      background: var(--canvas);
+      background-color: var(--canvas);
       color: var(--ink);
+      color-scheme: dark;
       font-size: 16px;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      -webkit-text-size-adjust: 100%;
       scrollbar-color: var(--border) var(--canvas);
       scrollbar-width: thin;
     }
     body {
       font-family: 'Aeonik', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--canvas);
+      background-color: var(--canvas);
       color: var(--ink);
       line-height: 1.55;
-      overflow-x: hidden;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
       caret-color: var(--signal);
+    }
+    main, header, footer, section {
+      max-width: 100%;
+      overflow-x: clip;
     }
     ::selection {
       background: var(--signal);
@@ -165,7 +177,8 @@
       width: 100%;
       max-width: var(--container);
       margin: 0 auto;
-      padding: 0 var(--gutter);
+      padding-left: max(var(--gutter), env(safe-area-inset-left));
+      padding-right: max(var(--gutter), env(safe-area-inset-right));
     }
 
     /* ==========================================================================
@@ -1168,7 +1181,7 @@
                 </div>
               </div>
               <div class="wa-time-meta">
-                <span>Hoy · 07:00 AM</span>
+                <span>Hoy · Nuevo</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="1 13 5 17 15 7"/>
                   <polyline points="8 13 12 17 22 7"/>
