@@ -1312,41 +1312,48 @@
             </div>
 
             <form id="demoForm" novalidate>
-              <div class="field" data-field="nombre">
-                <label for="nombre">Tu nombre</label>
-                <input id="nombre" name="nombre" type="text" placeholder="Ej. Carlos / Ana / Roberto" autocomplete="name" required />
-                <span class="field-error">Escribe tu nombre.</span>
-              </div>
-
               <div class="field" data-field="negocio">
                 <label for="negocio">Nombre de tu negocio</label>
                 <input id="negocio" name="negocio" type="text" placeholder="Ej. Café Alba / Torre Norte / Clínica Derma" autocomplete="organization" required />
                 <span class="field-error">Escribe el nombre de tu negocio.</span>
               </div>
 
-              <div class="field" data-field="subnicho">
-                <label for="subnicho">Tipo de negocio y sub-nicho</label>
-                <input id="subnicho" name="subnicho" type="text" placeholder="Ej. Restaurante de desayunos, Inmobiliaria deptos 2 recámaras..." required />
-                <span class="field-error">Indica tu giro y sub-nicho exacto.</span>
-              </div>
-
               <div class="field" data-field="ciudad">
                 <label for="ciudad">Tu ciudad</label>
-                <input id="ciudad" name="ciudad" type="text" placeholder="Ej. Mérida, Monterrey, Guadalajara..." autocomplete="address-level2" required />
+                <input id="ciudad" name="ciudad" type="text" placeholder="Ej. Mérida, Monterrey, Torreón, CDMX..." autocomplete="address-level2" required />
                 <span class="field-error">Escribe tu ciudad o plaza.</span>
               </div>
 
               <div class="field" data-field="competidores">
-                <label for="comp1">3 competidores</label>
+                <label for="comp1">Tu competidor principal (y hasta 2 más opcionales)</label>
                 <div style="display:grid;gap:10px;">
                   <input id="comp1" name="comp1" type="text" placeholder="Competidor 1 (obligatorio)" required />
-                  <input id="comp2" name="comp2" type="text" placeholder="Competidor 2 (obligatorio)" required />
-                  <input id="comp3" name="comp3" type="text" placeholder="Competidor 3 (obligatorio)" required />
+                  <input id="comp2" name="comp2" type="text" placeholder="Competidor 2 (opcional)" />
+                  <input id="comp3" name="comp3" type="text" placeholder="Competidor 3 (opcional)" />
                 </div>
-                <span class="field-error">Escribe tus 3 competidores directos.</span>
+                <span class="field-error">Escribe al menos 1 competidor directo.</span>
+              </div>
+
+              <div class="field" data-field="subnicho">
+                <label for="subnicho">Tipo de negocio y sub-nicho <span style="opacity:.65;font-weight:400;">(opcional)</span></label>
+                <input id="subnicho" name="subnicho" type="text" placeholder="Ej. Restaurante de desayunos, Inmobiliaria deptos 2 recámaras..." />
+              </div>
+
+              <div class="field" data-field="nombre">
+                <label for="nombre">Tu nombre <span style="opacity:.65;font-weight:400;">(opcional)</span></label>
+                <input id="nombre" name="nombre" type="text" placeholder="Ej. Carlos / Ana / Roberto" autocomplete="name" />
               </div>
 
               <button type="submit" class="btn btn-primary btn-lg form-submit">Recibir mi audio gratis por WhatsApp →</button>
+
+              <a
+                id="directWaBtn"
+                href="https://wa.me/523344060525?text=Hola%20Los%20Infiltrados%2C%20quiero%20mi%20audio%20%2B%20expediente%20gratis%20de%20mi%20competencia."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-lg form-submit"
+                style="margin-top:10px;text-align:center;"
+              >¿Sin tiempo? Pídelo en 1 clic por WhatsApp →</a>
             </form>
 
             <div class="confirm-box" id="confirmBox" aria-live="polite">
@@ -1852,16 +1859,24 @@
         if (e.key === 'ArrowRight') showLightboxPage(currentPage < 4 ? currentPage + 1 : 1);
       });
 
-      /* 5. CLEAR 5-FIELD WHATSAPP FORM + LEAD PIXEL */
+      /* 5. ULTRA-LOW-FRICTION 3-REQUIRED-FIELD WHATSAPP FORM + 1-TAP WA + LEAD PIXEL */
       const demoForm = document.getElementById('demoForm');
       const confirmBox = document.getElementById('confirmBox');
       const confirmPreview = document.getElementById('confirmPreview');
       const waLaunchBtn = document.getElementById('waLaunchBtn');
       const editFormBtn = document.getElementById('editFormBtn');
-      const SIMPLE_FIELDS = ['nombre', 'negocio', 'subnicho', 'ciudad'];
-      const COMP_IDS = ['comp1', 'comp2', 'comp3'];
+      const directWaBtn = document.getElementById('directWaBtn');
+      const REQUIRED_FIELDS = ['negocio', 'ciudad'];
 
-      SIMPLE_FIELDS.forEach((id) => {
+      if (directWaBtn) {
+        directWaBtn.addEventListener('click', () => {
+          if (typeof window.fbq === 'function') {
+            window.fbq('track', 'Lead', { content_name: 'WhatsApp 1-Clic Directo' });
+          }
+        });
+      }
+
+      REQUIRED_FIELDS.forEach((id) => {
         const input = document.getElementById(id);
         if (input) {
           input.addEventListener('input', () => {
@@ -1870,23 +1885,20 @@
           });
         }
       });
-      COMP_IDS.forEach((id) => {
-        const input = document.getElementById(id);
-        if (input) {
-          input.addEventListener('input', () => {
-            const allOk = COMP_IDS.every((cid) => document.getElementById(cid).value.trim().length > 0);
-            const wrap = demoForm.querySelector('[data-field="competidores"]');
-            if (wrap && allOk) wrap.classList.remove('has-error');
-          });
-        }
-      });
+      const comp1El = document.getElementById('comp1');
+      if (comp1El) {
+        comp1El.addEventListener('input', () => {
+          const wrap = demoForm.querySelector('[data-field="competidores"]');
+          if (wrap && comp1El.value.trim()) wrap.classList.remove('has-error');
+        });
+      }
 
       demoForm.addEventListener('submit', (e) => {
         e.preventDefault();
         let valid = true;
         let firstInvalid = null;
 
-        SIMPLE_FIELDS.forEach((id) => {
+        REQUIRED_FIELDS.forEach((id) => {
           const input = document.getElementById(id);
           const wrap = demoForm.querySelector('[data-field="' + id + '"]');
           const ok = input && input.value.trim().length > 0;
@@ -1897,14 +1909,12 @@
           }
         });
 
-        const compInputs = COMP_IDS.map((cid) => document.getElementById(cid));
-        const compsOk = compInputs.every((inp) => inp && inp.value.trim().length > 0);
+        const comp1Val = comp1El ? comp1El.value.trim() : '';
         const compWrap = demoForm.querySelector('[data-field="competidores"]');
-        if (compWrap) compWrap.classList.toggle('has-error', !compsOk);
-        if (!compsOk) {
+        if (compWrap) compWrap.classList.toggle('has-error', !comp1Val);
+        if (!comp1Val) {
           valid = false;
-          const missingComp = compInputs.find((inp) => !inp || !inp.value.trim());
-          if (!firstInvalid && missingComp) firstInvalid = missingComp;
+          if (!firstInvalid && comp1El) firstInvalid = comp1El;
         }
 
         if (!valid) {
@@ -1912,17 +1922,23 @@
           return;
         }
 
-        const msg = [
+        const nombreVal = (document.getElementById('nombre')?.value || '').trim();
+        const subnichoVal = (document.getElementById('subnicho')?.value || '').trim();
+        const comp2Val = (document.getElementById('comp2')?.value || '').trim();
+        const comp3Val = (document.getElementById('comp3')?.value || '').trim();
+
+        const lines = [
           'Hola Los Infiltrados, quiero mi audio + expediente gratis:',
           '',
-          '• Mi nombre: ' + document.getElementById('nombre').value.trim(),
           '• Mi negocio: ' + document.getElementById('negocio').value.trim(),
-          '• Giro y sub-nicho: ' + document.getElementById('subnicho').value.trim(),
           '• Ciudad: ' + document.getElementById('ciudad').value.trim(),
-          '• Competidor 1: ' + document.getElementById('comp1').value.trim(),
-          '• Competidor 2: ' + document.getElementById('comp2').value.trim(),
-          '• Competidor 3: ' + document.getElementById('comp3').value.trim()
-        ].join('\n');
+          '• Competidor 1: ' + comp1Val
+        ];
+        if (comp2Val) lines.push('• Competidor 2: ' + comp2Val);
+        if (comp3Val) lines.push('• Competidor 3: ' + comp3Val);
+        if (subnichoVal) lines.push('• Giro y sub-nicho: ' + subnichoVal);
+        if (nombreVal) lines.push('• Mi nombre: ' + nombreVal);
+        const msg = lines.join('\n');
 
         if (typeof window.fbq === 'function') {
           window.fbq('track', 'Lead', { content_name: 'Audio Demo Gratis' });
