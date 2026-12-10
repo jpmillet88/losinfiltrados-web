@@ -33,6 +33,19 @@
     fbq('init', '1462775482202595');
     fbq('track', 'PageView');
   </script>
+  <script>
+    // Keep cold Meta Ads visitors at the Hero + Audio Player instead of jumping past it via #demo-gratis
+    (function () {
+      try {
+        var qs = new URLSearchParams(window.location.search);
+        if (qs.get('utm_source') === 'meta' && window.location.hash === '#demo-gratis') {
+          if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+          window.scrollTo(0, 0);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1462775482202595&ev=PageView&noscript=1" alt="" /></noscript>
   <!-- End Meta Pixel Code -->
   <style>
@@ -1233,6 +1246,14 @@
           <div class="hero-cta-wrap">
             <a href="#demo-gratis" class="btn btn-primary btn-lg" id="heroCta">Mándame mi audio gratis por WhatsApp →</a>
             <p class="hero-reassurance">Gratis · Sobre tus 3 rivales · Sin tarjeta ni accesos</p>
+            <a
+              id="heroDirectWa"
+              href="https://wa.me/523344060525?text=Hola%2C%20quiero%20mi%20audio%20gratis%20de%203%20min%20sobre%20mi%20negocio%20y%20rivales."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="share-link"
+              style="margin-top:6px;"
+            >¿Sin tiempo? Pídelo en 1 clic directo por WhatsApp →</a>
           </div>
         </div>
       </div>
@@ -1325,23 +1346,31 @@
               </div>
 
               <div class="field" data-field="competidores">
-                <label for="comp1">Tu competidor principal (y hasta 2 más opcionales)</label>
-                <div style="display:grid;gap:10px;">
-                  <input id="comp1" name="comp1" type="text" placeholder="Competidor 1 (obligatorio)" required />
-                  <input id="comp2" name="comp2" type="text" placeholder="Competidor 2 (opcional)" />
-                  <input id="comp3" name="comp3" type="text" placeholder="Competidor 3 (opcional)" />
-                </div>
+                <label for="comp1">Tu competidor principal</label>
+                <input id="comp1" name="comp1" type="text" placeholder="Ej. nombre comercial o @ de tu rival #1" required />
                 <span class="field-error">Escribe al menos 1 competidor directo.</span>
               </div>
 
-              <div class="field" data-field="subnicho">
-                <label for="subnicho">Tipo de negocio y sub-nicho <span style="opacity:.65;font-weight:400;">(opcional)</span></label>
-                <input id="subnicho" name="subnicho" type="text" placeholder="Ej. Restaurante de desayunos, Inmobiliaria deptos 2 recámaras..." />
-              </div>
+              <button type="button" id="toggleOptionalBtn" class="share-link" aria-expanded="false" aria-controls="optionalFields" style="display:inline-block;margin:-4px 0 18px;text-align:left;">+ Agregar más rivales, giro o tu nombre (opcional)</button>
 
-              <div class="field" data-field="nombre">
-                <label for="nombre">Tu nombre <span style="opacity:.65;font-weight:400;">(opcional)</span></label>
-                <input id="nombre" name="nombre" type="text" placeholder="Ej. Carlos / Ana / Roberto" autocomplete="name" />
+              <div id="optionalFields" style="display:none;">
+                <div class="field" data-field="competidores-extra">
+                  <label for="comp2">Otros competidores <span style="opacity:.65;font-weight:400;">(opcional)</span></label>
+                  <div style="display:grid;gap:10px;">
+                    <input id="comp2" name="comp2" type="text" placeholder="Competidor 2 (opcional)" />
+                    <input id="comp3" name="comp3" type="text" placeholder="Competidor 3 (opcional)" />
+                  </div>
+                </div>
+
+                <div class="field" data-field="subnicho">
+                  <label for="subnicho">Tipo de negocio y sub-nicho <span style="opacity:.65;font-weight:400;">(opcional)</span></label>
+                  <input id="subnicho" name="subnicho" type="text" placeholder="Ej. Restaurante de desayunos, Inmobiliaria deptos 2 recámaras..." />
+                </div>
+
+                <div class="field" data-field="nombre">
+                  <label for="nombre">Tu nombre <span style="opacity:.65;font-weight:400;">(opcional)</span></label>
+                  <input id="nombre" name="nombre" type="text" placeholder="Ej. Carlos / Ana / Roberto" autocomplete="name" />
+                </div>
               </div>
 
               <button type="submit" class="btn btn-primary btn-lg form-submit">Recibir mi audio gratis por WhatsApp →</button>
@@ -1752,9 +1781,21 @@
         });
       }
 
+      let audioViewTracked = false;
+      function trackAudioView() {
+        if (audioViewTracked) return;
+        audioViewTracked = true;
+        if (typeof window.fbq === 'function') {
+          window.fbq('track', 'ViewContent', { content_name: 'Hero Audio Play' });
+        }
+      }
+
       function togglePlay() {
         if (audio.paused) {
-          audio.play().then(() => setPlayingState(true)).catch(() => {});
+          audio.play().then(() => {
+            setPlayingState(true);
+            trackAudioView();
+          }).catch(() => {});
         } else {
           audio.pause();
           setPlayingState(false);
@@ -1806,7 +1847,10 @@
           const seekAndPlay = () => {
             audio.currentTime = target;
             updateAudioUI();
-            audio.play().then(() => setPlayingState(true)).catch(() => {});
+            audio.play().then(() => {
+              setPlayingState(true);
+              trackAudioView();
+            }).catch(() => {});
           };
           if (audio.readyState >= 1) seekAndPlay();
           else {
@@ -1839,6 +1883,9 @@
         showLightboxPage(n);
         lightbox.classList.add('is-open');
         document.body.style.overflow = 'hidden';
+        if (typeof window.fbq === 'function') {
+          window.fbq('track', 'ViewContent', { content_name: 'Expediente Page ' + n });
+        }
       }
       function closeLightbox() {
         lightbox.classList.remove('is-open');
@@ -1866,7 +1913,29 @@
       const waLaunchBtn = document.getElementById('waLaunchBtn');
       const editFormBtn = document.getElementById('editFormBtn');
       const directWaBtn = document.getElementById('directWaBtn');
+      const heroDirectWa = document.getElementById('heroDirectWa');
+      const toggleOptionalBtn = document.getElementById('toggleOptionalBtn');
+      const optionalFields = document.getElementById('optionalFields');
       const REQUIRED_FIELDS = ['negocio', 'ciudad'];
+
+      if (toggleOptionalBtn && optionalFields) {
+        toggleOptionalBtn.addEventListener('click', () => {
+          const open = optionalFields.style.display === 'none';
+          optionalFields.style.display = open ? 'block' : 'none';
+          toggleOptionalBtn.setAttribute('aria-expanded', String(open));
+          toggleOptionalBtn.textContent = open
+            ? '− Ocultar campos opcionales'
+            : '+ Agregar más rivales, giro o tu nombre (opcional)';
+        });
+      }
+
+      if (heroDirectWa) {
+        heroDirectWa.addEventListener('click', () => {
+          if (typeof window.fbq === 'function') {
+            window.fbq('track', 'Lead', { content_name: 'Hero WhatsApp 1-Clic' });
+          }
+        });
+      }
 
       if (directWaBtn) {
         directWaBtn.addEventListener('click', () => {
