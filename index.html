@@ -4,24 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
-  <title>LOS INFILTRADOS .ai — Audio de inteligencia competitiva en tu WhatsApp</title>
-  <meta name="description" content="En tu WhatsApp: un audio de 3 min + PDF sobre las fugas de tu negocio y lo que sí le vende a tu competencia. Cero accesos. Cero software." />
-  <meta property="og:title" content="LOS INFILTRADOS .ai — Escucha lo que tu competencia hace (y tu agencia no te dice)" />
-  <meta property="og:description" content="En tu WhatsApp: audio de 3 min + PDF de 4 páginas sobre tu negocio y tus rivales. Pruébalo gratis hoy." />
+  <title>Los Infiltrados · Revisa cómo te contactan tus clientes</title>
+  <meta name="description" content="Revisamos cómo pasa un cliente de tu página a WhatsApp. Recibe hoy una recomendación gratis y una forma de medirla." />
+  <meta property="og:title" content="¿Qué pasa entre el clic y el primer mensaje?" />
+  <meta property="og:description" content="Te mandamos un hallazgo sobre tu negocio, la evidencia y un cambio que puedes probar hoy." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://losinfiltrados.com" />
-  <meta property="og:image" content="https://losinfiltrados.com/assets/brand/og-image.png?v=5" />
+  <meta property="og:image" content="https://losinfiltrados.com/assets/brand/og-image.png?v=6" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="LOS INFILTRADOS .ai — Audio ejecutivo de tu mercado en tu WhatsApp" />
-  <meta name="twitter:description" content="Un audio de 3 min + PDF sobre tu negocio y tus rivales directo en WhatsApp. Cero accesos." />
-  <meta name="twitter:image" content="https://losinfiltrados.com/assets/brand/og-image.png?v=5" />
+  <meta name="twitter:title" content="Los Infiltrados · Tu revisión gratis por WhatsApp" />
+  <meta name="twitter:image" content="https://losinfiltrados.com/assets/brand/og-image.png?v=6" />
   <meta name="theme-color" content="#0A0C10" />
   <meta name="facebook-domain-verification" content="dhg0h2mv5eo5auajvf664cutiegr06" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <!-- Meta Pixel Code — Los Infiltrados Web (ID: 1462775482202595) -->
   <script>
+    function enableMetrics() {
+      if (window.fbq) return;
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -30,8 +31,11 @@
     t.src=v;s=b.getElementsByTagName(e)[0];
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('set', 'autoConfig', false, '1462775482202595');
     fbq('init', '1462775482202595');
     fbq('track', 'PageView');
+    }
+    try { if (localStorage.getItem('li_metrics') === 'yes') enableMetrics(); } catch {}
   </script>
   <script>
     // Keep cold Meta Ads visitors at the Hero + Audio Player instead of jumping past it via #demo-gratis
@@ -46,7 +50,7 @@
       } catch (e) {}
     })();
   </script>
-  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1462775482202595&ev=PageView&noscript=1" alt="" /></noscript>
+
   <!-- End Meta Pixel Code -->
   <style>
     /* ==========================================================================
@@ -100,20 +104,20 @@
        ========================================================================== */
     :root {
       --canvas: #0A0C10;
-      --surface: #141720;
+      --surface: #11141B;
       --surface-elevated: #181C26;
-      --surface-inset: #0E1117;
+      --surface-inset: #0A0C10;
       --border: #272C3A;
-      --border-hover: #3B4358;
-      --ink: #F4F5F7;
+      --border-hover: #4A5160;
+      --ink: #F5F6F7;
       --ink-muted: #B4BBC8;
-      --ink-subtle: #949EB0;
+      --ink-subtle: #B4BBC8;
       --signal: #FF4D1C;
       --signal-hover: #E63D0F;
       --radar: #22C55E;
       --radar-text: #4ADE80;
       --verified-bg: #15803D;
-      --danger: #F87171;
+      --danger: #FF4D1C;
       --radius-sm: 6px;
       --radius-md: 10px;
       --radius-lg: 14px;
@@ -251,7 +255,7 @@
        POST-PAYMENT BANNER (?pago=ok)
        ========================================================================== */
     .pago-banner {
-      background: var(--verified-bg);
+      background: var(--surface-elevated);
       color: #FFFFFF;
       padding: 14px 20px;
       text-align: center;
@@ -317,27 +321,6 @@
     .hero-shell {
       max-width: 780px;
       margin: 0 auto;
-    }
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.05em;
-      color: var(--ink-muted);
-      margin-bottom: 24px;
-    }
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--radar);
-      flex-shrink: 0;
     }
     .hero-h1 {
       font-size: clamp(2.25rem, 5.2vw, 3.85rem);
@@ -513,7 +496,7 @@
     .wa-bar {
       flex: 1;
       border-radius: 3px;
-      background: #2C3344;
+      background: #272C3A;
       transition: background 0.12s ease, transform 0.2s ease;
     }
     .wa-bar.is-played {
@@ -523,41 +506,6 @@
       transform: scaleY(1.16);
       background: var(--signal);
     }
-    .wa-chapters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .wa-chapter {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface-inset);
-      color: var(--ink-muted);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-    }
-    .wa-chapter:hover {
-      border-color: var(--border-hover);
-      color: var(--ink);
-    }
-    .wa-chapter.is-active {
-      border-color: var(--radar);
-      background: var(--surface-elevated);
-      color: var(--ink);
-    }
-    .wa-chapter-time {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--radar-text);
-    }
-
     .hero-cta-wrap {
       display: flex;
       flex-direction: column;
@@ -594,111 +542,33 @@
     }
 
     /* ==========================================================================
-       SECTION 2 — 3 MICRO-CARDS + REAL EXPEDIENTE GALLERY
+       SOLICITUD Y OFERTA
        ========================================================================== */
-    .proof-cards {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      margin-bottom: 48px;
-    }
-    .micro-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 26px 24px;
-    }
-    .micro-k {
-      display: block;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--signal);
-      letter-spacing: 0.04em;
-      margin-bottom: 10px;
-    }
-    .micro-h3 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
-    .micro-p {
-      font-size: 0.94rem;
-      color: var(--ink-muted);
-      line-height: 1.5;
-    }
+    .hero-h1, .section-h2 { text-wrap: balance; }
+    .section, #privacidad { scroll-margin-top: 72px; }
+    .btn-lg { white-space: normal; text-align:center; padding: 8px 16px; }
+    .wa-track-col { min-width: 0; }
+    .wa-wave { touch-action: pan-y; }
 
-    .gallery-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+    .wa-card details { font-size: .875rem; color: var(--ink-muted); }
+    .wa-card summary { cursor:pointer; }
+    .wa-card p { margin-top: 8px; }
+    .offer { max-width: 600px; margin:auto; }
+    .offer .btn { margin-top: 24px; }
+    #planes { background:var(--surface); }
+    .offer strong { color:var(--ink); }
+    .form-note { margin: 16px 0; font-size: .875rem; color: var(--ink-muted); }
+    .form-note a, .faq-body a { text-decoration: underline; }
+    .confirm-preview { overflow-wrap: anywhere; }
+    :focus-visible { outline: 2px solid var(--radar-text); outline-offset: 4px; }
+    @media(max-width: 440px) {
+      .brand-dot, .wa-time-meta { display:none; }
+      .brand-word { font-size:.75rem; }
+      .header-inner { gap:8px; }
+      .brand-lock { gap: 8px; }
+      .btn-sm { padding: 0 8px; }
+      .wa-prompt-label { white-space:normal; }
     }
-    .gallery-k {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-      letter-spacing: 0.05em;
-    }
-    .gallery-hint {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--ink-subtle);
-    }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .page-tile {
-      display: flex;
-      flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      cursor: pointer;
-      padding: 0;
-      text-align: left;
-      transition: border-color 0.16s ease, transform 0.16s ease;
-    }
-    .page-tile:hover {
-      border-color: var(--signal);
-      transform: translateY(-2px);
-    }
-    .page-thumb-wrap {
-      aspect-ratio: 3 / 4;
-      background: var(--surface-inset);
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
-    }
-    .page-thumb {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-    }
-    .page-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 11px 14px;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--ink-muted);
-    }
-    .page-meta strong {
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    /* ==========================================================================
-       SECTION 3 — 3-FIELD ULTRA-FRICTIONLESS FORM
-       ========================================================================== */
     .form-wrap {
       max-width: 600px;
       margin: 0 auto;
@@ -816,127 +686,6 @@
     }
 
     /* ==========================================================================
-       SECTION 4 — SIMPLE 4-CARD PRICING (LIVE STRIPE LINKS)
-       ========================================================================== */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      align-items: stretch;
-    }
-    .plan {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 24px 20px;
-    }
-    .plan--featured {
-      border: 1.5px solid var(--signal);
-      background: var(--surface-elevated);
-    }
-    .plan-badge {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 4px;
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      background: var(--surface-inset);
-      border: 1px solid var(--border);
-      color: var(--ink-muted);
-      margin-bottom: 14px;
-    }
-    .plan--featured .plan-badge {
-      background: var(--signal);
-      border-color: var(--signal);
-      color: var(--canvas);
-    }
-    .plan-name {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
-    .plan-price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 7px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-    .plan-strike {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.95rem;
-      color: var(--ink-subtle);
-      text-decoration: line-through;
-    }
-    .plan-price {
-      font-size: 2.15rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-    }
-    .plan-unit {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--ink-subtle);
-    }
-    .plan-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    .plan-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      font-size: 0.875rem;
-      color: var(--ink-muted);
-      line-height: 1.4;
-    }
-    .plan-check {
-      color: var(--radar-text);
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-    .bump-box {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      padding: 10px 11px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-inset);
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-      cursor: pointer;
-      font-size: 0.8125rem;
-      color: var(--ink-muted);
-      line-height: 1.35;
-    }
-    .bump-box input {
-      width: 16px;
-      height: 16px;
-      margin-top: 1px;
-      accent-color: var(--signal);
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-    .bump-box strong {
-      color: var(--ink);
-    }
-    .plan-cta {
-      width: 100%;
-    }
-
-    /* ==========================================================================
        SECTION 5 — COLLAPSIBLE 3-QUESTION FAQ + MINIMAL FOOTER
        ========================================================================== */
     .faq-wrap {
@@ -1011,85 +760,8 @@
     }
 
     /* ==========================================================================
-       MINIMAL LIGHTBOX
+       RESPONSIVE
        ========================================================================== */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(10, 12, 16, 0.94);
-    }
-    .lightbox.is-open {
-      display: flex;
-    }
-    .lightbox-box {
-      width: 100%;
-      max-width: 780px;
-      max-height: 92vh;
-      display: flex;
-      flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-    .lightbox-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--ink-muted);
-    }
-    .lightbox-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .lb-btn {
-      padding: 5px 11px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      background: var(--surface-inset);
-      color: var(--ink);
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      cursor: pointer;
-    }
-    .lb-btn:hover {
-      border-color: var(--ink);
-    }
-    .lightbox-stage {
-      overflow: auto;
-      padding: 16px;
-      display: flex;
-      justify-content: center;
-      background: var(--surface-inset);
-    }
-    .lightbox-img {
-      max-height: 76vh;
-      width: auto;
-      border-radius: 4px;
-    }
-
-    /* ==========================================================================
-       RESPONSIVE BREAKPOINTS
-       ========================================================================== */
-    @media (max-width: 1024px) {
-      .pricing-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .gallery-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
     @media (max-width: 720px) {
       :root {
         --gutter: 18px;
@@ -1099,10 +771,6 @@
       }
       .section {
         padding: 64px 0;
-      }
-      .proof-cards,
-      .pricing-grid {
-        grid-template-columns: 1fr;
       }
       .wa-card {
         padding: 16px;
@@ -1124,10 +792,6 @@
       .form-card {
         padding: 26px 20px;
       }
-      .gallery-header {
-        flex-direction: column;
-        align-items: flex-start;
-      }
       .footer-inner {
         flex-direction: column;
         align-items: flex-start;
@@ -1148,15 +812,15 @@
     <div class="container header-inner">
       <a href="#" class="brand-lock" aria-label="Los Infiltrados .ai">
         <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect x="4" y="4" width="56" height="56" rx="13" stroke="#F4F5F7" stroke-width="4.2"/>
-          <path d="M45.91 37.62 A15 15 0 0 1 37.62 45.91" stroke="#F4F5F7" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M26.38 45.91 A15 15 0 0 1 18.09 37.62" stroke="#F4F5F7" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M18.09 26.38 A15 15 0 0 1 26.38 18.09" stroke="#F4F5F7" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M37.62 18.09 A15 15 0 0 1 45.91 26.38" stroke="#F4F5F7" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="32" y1="10.5" x2="32" y2="20.5" stroke="#F4F5F7" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="32" y1="43.5" x2="32" y2="53.5" stroke="#F4F5F7" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="10.5" y1="32" x2="20.5" y2="32" stroke="#F4F5F7" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="43.5" y1="32" x2="53.5" y2="32" stroke="#F4F5F7" stroke-width="3.2" stroke-linecap="round"/>
+          <rect x="4" y="4" width="56" height="56" rx="13" stroke="#F5F6F7" stroke-width="4.2"/>
+          <path d="M45.91 37.62 A15 15 0 0 1 37.62 45.91" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M26.38 45.91 A15 15 0 0 1 18.09 37.62" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M18.09 26.38 A15 15 0 0 1 26.38 18.09" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M37.62 18.09 A15 15 0 0 1 45.91 26.38" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="32" y1="10.5" x2="32" y2="20.5" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="32" y1="43.5" x2="32" y2="53.5" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="10.5" y1="32" x2="20.5" y2="32" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="43.5" y1="32" x2="53.5" y2="32" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
           <circle cx="32" cy="32" r="6.8" fill="#FF4D1C"/>
         </svg>
         <span class="brand-word">LOS INFILTRADOS</span>
@@ -1171,14 +835,9 @@
     <!-- SECTION 1: HERO (AUDIO-FIRST ABOVE THE FOLD) -->
     <section class="hero">
       <div class="container">
-        <div class="hero-shell">
-          <div class="hero-eyebrow">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>AUDIO EJECUTIVO · WHATSAPP</span>
-          </div>
-
-          <h1 class="hero-h1" id="heroH1">Escucha lo que tu competencia hace (y tu agencia no te dice).</h1>
-          <p class="hero-sub">En tu WhatsApp: un audio de 3 min + PDF sobre tu negocio y tus rivales. Cero accesos. Cero software.</p>
+        <div class="hero-shell" id="producto">
+          <h1 class="hero-h1" id="heroH1">¿Dónde se pierde el cliente antes de escribirte?</h1>
+          <p class="hero-sub">Revisamos el camino de tu página a WhatsApp y lo comparamos con el de un competidor. Hoy te mandamos un audio breve con la evidencia y un cambio que puedes probar gratis.</p>
 
           <!-- WHATSAPP VOICE NOTE INTERACTIVE PLAYER -->
           <div class="wa-card" id="waCard">
@@ -1190,11 +849,11 @@
                 </div>
                 <div>
                   <div class="wa-name">Los Infiltrados .ai</div>
-                  <div class="wa-status" id="waStatus">Audio ejecutivo real · 3:05</div>
+                  <div class="wa-status" id="waStatus">Ejemplo · 0:33</div>
                 </div>
               </div>
               <div class="wa-time-meta">
-                <span>Hoy · Nuevo</span>
+                <span>Inmobiliaria · Mérida</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="1 13 5 17 15 7"/>
                   <polyline points="8 13 12 17 22 7"/>
@@ -1203,7 +862,7 @@
             </div>
 
             <div class="wa-player-row">
-              <button type="button" class="wa-play-btn" id="audioPlayBtn" aria-label="Reproducir audio real">
+              <button type="button" class="wa-play-btn" id="audioPlayBtn" aria-label="Reproducir ejemplo">
                 <svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <polygon points="6 4 20 12 6 20 6 4"/>
                 </svg>
@@ -1215,9 +874,9 @@
 
               <div class="wa-track-col">
                 <div class="wa-prompt-row">
-                  <span class="wa-prompt-label" id="waPromptLabel">▶ Escucha 30 seg de un audio real</span>
+                  <span class="wa-prompt-label" id="waPromptLabel">Escucha el ejemplo</span>
                   <div class="wa-controls-right">
-                    <span class="wa-timer" id="audioTimer">00:00 / 03:05</span>
+                    <span class="wa-timer" id="audioTimer">00:00 / 00:33</span>
                     <button type="button" class="wa-speed-btn" id="speedBtn" aria-label="Cambiar velocidad de reproducción">1×</button>
                   </div>
                 </div>
@@ -1225,27 +884,13 @@
               </div>
             </div>
 
-            <div class="wa-chapters" role="group" aria-label="Capítulos del audio">
-              <button type="button" class="wa-chapter is-active" data-seek="0">
-                <span class="wa-chapter-time">0:00</span>
-                <span>Fugas de tu negocio</span>
-              </button>
-              <button type="button" class="wa-chapter" data-seek="45">
-                <span class="wa-chapter-time">0:45</span>
-                <span>Anuncio ganador 132d</span>
-              </button>
-              <button type="button" class="wa-chapter" data-seek="105">
-                <span class="wa-chapter-time">1:45</span>
-                <span>Jugada para tu junta</span>
-              </button>
-            </div>
-
-            <audio id="demoAudio" preload="metadata" src="./assets/demo/audio-01-inmobiliarias-merida.mp3"></audio>
+            <details><summary>Leer el ejemplo</summary><p>Imagina que tienes una inmobiliaria en Mérida. Una persona ve tu anuncio de un departamento, entra a la ficha y toca el botón de WhatsApp. El chat se abre, pero el mensaje solo dice «quiero información». Tu asesor tiene que preguntar de nuevo qué propiedad le interesa. Prueba este cambio. Incluye en el mensaje el nombre del desarrollo, el modelo y una pregunta concreta. Por ejemplo, «me interesa el departamento de dos recámaras en Temozón. ¿Puedo visitarlo mañana?». Esta semana cuenta cuántas conversaciones terminan en una visita. Así sabrás si el cambio te funcionó.</p></details>
+            <audio id="demoAudio" preload="metadata" src="./assets/demo/ejemplo-v4.mp3"></audio>
           </div>
 
           <div class="hero-cta-wrap">
-            <a href="#demo-gratis" class="btn btn-primary btn-lg" id="heroCta">Mándame mi audio gratis por WhatsApp →</a>
-            <p class="hero-reassurance">Gratis · Sobre tus 3 rivales · Sin tarjeta ni accesos</p>
+            <a href="#demo-gratis" class="btn btn-primary btn-lg" id="heroCta">Pedir mi revisión gratis</a>
+            <p class="hero-reassurance">Sin tarjeta ni acceso a tus cuentas.</p>
             <a
               id="heroDirectWa"
               href="https://wa.me/523344060525?text=Hola%2C%20quiero%20mi%20audio%20gratis%20de%203%20min%20sobre%20mi%20negocio%20y%20rivales."
@@ -1253,140 +898,48 @@
               rel="noopener noreferrer"
               class="share-link"
               style="margin-top:6px;"
-            >¿Sin tiempo? Pídelo en 1 clic directo por WhatsApp →</a>
+            >Prefiero escribir directo por WhatsApp</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: VISUAL PROOF (3 MICRO-CARDS + REAL EXPEDIENTE GALLERY) -->
-    <section class="section" id="producto">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-h2">Por qué los dueños escuchan nuestros audios.</h2>
-        </div>
 
-        <div class="proof-cards">
-          <article class="micro-card">
-            <span class="micro-k">01 · FUGAS EN TU NEGOCIO</span>
-            <h3 class="micro-h3">Lo que nadie te señala</h3>
-            <p class="micro-p">Te dice qué está roto en tu web, anuncios y reseñas para pedir cambios hoy.</p>
-          </article>
-
-          <article class="micro-card">
-            <span class="micro-k">02 · TUS RIVALES AL DESNUDO</span>
-            <h3 class="micro-h3">Alertas de movimientos</h3>
-            <p class="micro-p">Si suben pauta, lanzan producto nuevo o mueven precios y Google MXN, te enteras primero.</p>
-          </article>
-
-          <article class="micro-card">
-            <span class="micro-k">03 · RADAR EN TU PLAZA</span>
-            <h3 class="micro-h3">Oportunidades y licitaciones</h3>
-            <p class="micro-p">Noticias accionables, licitaciones y señales de compra de tu giro en tu ciudad, en audio de 3 min.</p>
-          </article>
-        </div>
-
-        <div class="gallery-header">
-          <span class="gallery-k">EXPEDIENTE REAL · 4 PÁGINAS</span>
-          <span class="gallery-hint">Toca cualquier página para ampliar</span>
-        </div>
-
-        <div class="gallery-grid">
-          <button type="button" class="page-tile" data-page="1" aria-label="Ampliar página 1: Radar">
-            <div class="page-thumb-wrap">
-              <img class="page-thumb" src="./assets/demo/page-1.png" alt="Expediente página 1: Radar de anuncios" loading="lazy" />
-            </div>
-            <div class="page-meta"><strong>01</strong><span>Radar</span></div>
-          </button>
-
-          <button type="button" class="page-tile" data-page="2" aria-label="Ampliar página 2: Ganadores">
-            <div class="page-thumb-wrap">
-              <img class="page-thumb" src="./assets/demo/page-2.png" alt="Expediente página 2: Anuncios ganadores" loading="lazy" />
-            </div>
-            <div class="page-meta"><strong>02</strong><span>Ganadores</span></div>
-          </button>
-
-          <button type="button" class="page-tile" data-page="3" aria-label="Ampliar página 3: Google MXN">
-            <div class="page-thumb-wrap">
-              <img class="page-thumb" src="./assets/demo/page-3.png" alt="Expediente página 3: Arbitraje Google MXN" loading="lazy" />
-            </div>
-            <div class="page-meta"><strong>03</strong><span>Google MXN</span></div>
-          </button>
-
-          <button type="button" class="page-tile" data-page="4" aria-label="Ampliar página 4: 5 Jugadas">
-            <div class="page-thumb-wrap">
-              <img class="page-thumb" src="./assets/demo/page-4.png" alt="Expediente página 4: 5 jugadas concretas" loading="lazy" />
-            </div>
-            <div class="page-meta"><strong>04</strong><span>5 Jugadas</span></div>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: ULTRA-FRICTIONLESS 3-FIELD FORM -->
     <section class="section" id="demo-gratis">
       <div class="container">
         <div class="form-wrap">
           <div class="form-card">
             <div class="form-head">
-              <h2 class="section-h2">Recibe hoy tu audio + expediente gratis.</h2>
+              <h2 class="section-h2">¿Qué negocio revisamos?</h2>
             </div>
 
-            <form id="demoForm" novalidate>
+            <form id="demoForm" method="post" novalidate>
               <div class="field" data-field="negocio">
                 <label for="negocio">Nombre de tu negocio</label>
-                <input id="negocio" name="negocio" type="text" placeholder="Ej. Café Alba / Torre Norte / Clínica Derma" autocomplete="organization" required />
+                <input id="negocio" name="negocio" type="text" placeholder="Ej. Café Alba / Torre Norte / Clínica Derma" maxlength="90" autocomplete="organization" required />
                 <span class="field-error">Escribe el nombre de tu negocio.</span>
               </div>
 
               <div class="field" data-field="ciudad">
                 <label for="ciudad">Tu ciudad</label>
-                <input id="ciudad" name="ciudad" type="text" placeholder="Ej. Mérida, Monterrey, Torreón, CDMX..." autocomplete="address-level2" required />
+                <input id="ciudad" name="ciudad" type="text" placeholder="Ej. Mérida, Monterrey, Torreón, CDMX..." maxlength="80" autocomplete="address-level2" required />
                 <span class="field-error">Escribe tu ciudad o plaza.</span>
               </div>
 
-              <div class="field" data-field="competidores">
-                <label for="comp1">Tu competidor principal</label>
-                <input id="comp1" name="comp1" type="text" placeholder="Ej. nombre comercial o @ de tu rival #1" required />
-                <span class="field-error">Escribe al menos 1 competidor directo.</span>
+              <div class="field">
+                <label for="pagina">Tu página o perfil público (opcional)</label>
+                <input id="pagina" type="text" placeholder="Ej. @caféalba o cafealba.mx" maxlength="160" />
               </div>
-
-              <button type="button" id="toggleOptionalBtn" class="share-link" aria-expanded="false" aria-controls="optionalFields" style="display:inline-block;margin:-4px 0 18px;text-align:left;">+ Agregar más rivales, giro o tu nombre (opcional)</button>
-
-              <div id="optionalFields" style="display:none;">
-                <div class="field" data-field="competidores-extra">
-                  <label for="comp2">Otros competidores <span style="opacity:.65;font-weight:400;">(opcional)</span></label>
-                  <div style="display:grid;gap:10px;">
-                    <input id="comp2" name="comp2" type="text" placeholder="Competidor 2 (opcional)" />
-                    <input id="comp3" name="comp3" type="text" placeholder="Competidor 3 (opcional)" />
-                  </div>
-                </div>
-
-                <div class="field" data-field="subnicho">
-                  <label for="subnicho">Tipo de negocio y sub-nicho <span style="opacity:.65;font-weight:400;">(opcional)</span></label>
-                  <input id="subnicho" name="subnicho" type="text" placeholder="Ej. Restaurante de desayunos, Inmobiliaria deptos 2 recámaras..." />
-                </div>
-
-                <div class="field" data-field="nombre">
-                  <label for="nombre">Tu nombre <span style="opacity:.65;font-weight:400;">(opcional)</span></label>
-                  <input id="nombre" name="nombre" type="text" placeholder="Ej. Carlos / Ana / Roberto" autocomplete="name" />
-                </div>
+              <div class="field">
+                <label for="comp1">Un competidor (opcional)</label>
+                <input id="comp1" type="text" placeholder="Si lo dejas vacío, lo buscamos." maxlength="90" />
               </div>
-
-              <button type="submit" class="btn btn-primary btn-lg form-submit">Recibir mi audio gratis por WhatsApp →</button>
-
-              <a
-                id="directWaBtn"
-                href="https://wa.me/523344060525?text=Hola%20Los%20Infiltrados%2C%20quiero%20mi%20audio%20%2B%20expediente%20gratis%20de%20mi%20competencia."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary btn-lg form-submit"
-                style="margin-top:10px;text-align:center;"
-              >¿Sin tiempo? Pídelo en 1 clic por WhatsApp →</a>
+              <button type="submit" class="btn btn-primary btn-lg form-submit">Continuar en WhatsApp</button>
+              <p class="form-note">Al abrir el chat, toca Enviar para pedir tu revisión. Solo usaremos estos datos para atenderte. <a href="#privacidad">Privacidad</a></p>
             </form>
 
             <div class="confirm-box" id="confirmBox" aria-live="polite">
-              <div class="confirm-k">WHATSAPP LISTO · 1 CLIC</div>
+              <div class="confirm-k">FALTA ENVIAR EL MENSAJE EN WHATSAPP</div>
               <div class="confirm-preview" id="confirmPreview"></div>
               <div class="confirm-actions">
                 <a id="waLaunchBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Abrir WhatsApp →</a>
@@ -1395,187 +948,21 @@
             </div>
 
             <div class="form-foot">
-              <button type="button" class="share-link" id="shareBossBtn">¿Quieres reenviar esto a tu socio o director?</button>
+              <button type="button" class="share-link" id="shareBossBtn">Compartir el ejemplo con mi socio</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: SIMPLE HIGH-CONVERSION PRICING (LIVE STRIPE LINKS) -->
     <section class="section" id="planes">
       <div class="container">
-        <div class="section-head">
-          <h2 class="section-h2">Pruébalo gratis. Actívalo solo si te vuela la cabeza.</h2>
-          <p class="section-sub">Más que anuncios: tu radar continuo de competencia, oportunidades, licitaciones y noticias de tu sector · Garantía sin riesgo.</p>
-        </div>
-
-        <div class="pricing-grid">
-          <!-- PLAN 1: EXPRESS HOY ($39 + $19 ORDER BUMP = $58) -->
-          <article class="plan">
-            <div>
-              <span class="plan-badge">PAGO ÚNICO · &lt;4H</span>
-              <h3 class="plan-name">Express Hoy</h3>
-              <div class="plan-price-row">
-                <span class="plan-price" id="expressPrice">$39</span>
-                <span class="plan-unit">USD único</span>
-              </div>
-              <ul class="plan-list">
-                <li>
-                  <svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>5 rivales + tu negocio hoy</span>
-                </li>
-                <li>
-                  <svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Audio 3 min + PDF 4 págs</span>
-                </li>
-                <li>
-                  <svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>5 jugadas listas para tu junta</span>
-                </li>
-                <li>
-                  <svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>100% acreditable a Mes 1</span>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <label class="bump-box" for="orderBumpCheck">
-                <input type="checkbox" id="orderBumpCheck" />
-                <span><strong>+$19 USD</strong> Playbook de Juntas</span>
-              </label>
-              <a
-                id="expressStripeBtn"
-                href="https://buy.stripe.com/dRm3cvdvR9Fv9dI7as8IU05"
-                data-base-href="https://buy.stripe.com/dRm3cvdvR9Fv9dI7as8IU05"
-                data-bump-href="https://buy.stripe.com/28E9AT0J5eZP75AamE8IU07"
-                data-stripe-plan="Express Hoy"
-                data-stripe-value="39"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary plan-cta"
-              >Pedir Express ($39) →</a>
-            </div>
-          </article>
-
-          <!-- PLAN 2: CUPO FUNDADOR ($99/MES — RECOMENDADO) -->
-          <article class="plan plan--featured">
-            <div>
-              <span class="plan-badge">RECOMENDADO · PRIMEROS 10</span>
-              <h3 class="plan-name">Cupo Fundador</h3>
-              <div class="plan-price-row">
-                <span class="plan-strike">$149</span>
-                <span class="plan-price">$99</span>
-                <span class="plan-unit">USD / mes</span>
-              </div>
-              <ul class="plan-list">
-                <li>
-                  <svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>5 rivales + alertas de movimientos</span>
-                </li>
-                <li>
-                  <svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Meta Ads, Google MXN y nuevos productos</span>
-                </li>
-                <li>
-                  <svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Audio 3 min + PDF + noticias de tu giro</span>
-                </li>
-                <li>
-                  <svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Cancela en 1 clic · Factura</span>
-                </li>
-              </ul>
-            </div>
-
-            <a
-              href="https://buy.stripe.com/aFaaEXbnJ6tj4Xs52k8IU02"
-              data-stripe-plan="Cupo Fundador"
-              data-stripe-value="99"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary plan-cta"
-            >Activar Fundador ($99) →</a>
-          </article>
-
-          <!-- PLAN 3: RADAR PRO ($249/MES) -->
-          <article class="plan">
-            <div>
-              <span class="plan-badge">INTELIGENCIA TOTAL</span>
-              <h3 class="plan-name">Radar Pro</h3>
-              <div class="plan-price-row">
-                <span class="plan-price">$249</span>
-                <span class="plan-unit">USD / mes</span>
-              </div>
-              <ul class="plan-list">
-                <li>
-                  <svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>10 rivales + alertas flash de pauta/productos</span>
-                </li>
-                <li>
-                  <svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Radar de licitaciones, oportunidades y noticias</span>
-                </li>
-                <li>
-                  <svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Precios, promos y reseñas rivales</span>
-                </li>
-                <li>
-                  <svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Envío a hasta 4 directivos</span>
-                </li>
-              </ul>
-            </div>
-
-            <a
-              href="https://buy.stripe.com/9B67sLdvRdVL89E8ew8IU03"
-              data-stripe-plan="Radar Pro"
-              data-stripe-value="249"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-secondary plan-cta"
-            >Activar Pro ($249) →</a>
-          </article>
-
-          <!-- PLAN 4: AGENCIA WHITE-LABEL ($399/MES) -->
-          <article class="plan">
-            <div>
-              <span class="plan-badge">WHITE-LABEL</span>
-              <h3 class="plan-name">Agencia</h3>
-              <div class="plan-price-row">
-                <span class="plan-price">$399</span>
-                <span class="plan-unit">USD / mes</span>
-              </div>
-              <ul class="plan-list">
-                <li>
-                  <svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Hasta 3 marcas sin nuestro logo</span>
-                </li>
-                <li>
-                  <svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Cobertura completa Radar Pro</span>
-                </li>
-                <li>
-                  <svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Audio + PDF listo para juntas</span>
-                </li>
-                <li>
-                  <svg class="plan-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Facturación empresarial</span>
-                </li>
-              </ul>
-            </div>
-
-            <a
-              href="https://buy.stripe.com/eVqdR93VheZP3TobqI8IU00"
-              data-stripe-plan="Agencia White-Label"
-              data-stripe-value="399"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-secondary plan-cta"
-            >Activar Agencia ($399) →</a>
-          </article>
+        <div class="offer">
+          <h2 class="section-h2">¿Quieres aplicar el cambio?</h2>
+          <p class="section-sub">La primera revisión es gratis. Si te sirve, con <strong>Express Hoy por $39 USD</strong> recibes un audio de 3 minutos y un PDF con los pasos para corregir la fuga, 5 mensajes adaptados y una forma de medir el resultado.</p>
+          <p class="section-sub">Comparamos hasta 5 rivales con información pública. Acordamos el alcance y la fecha de entrega por WhatsApp antes del pago. Tú o tu equipo aplican los cambios.</p>
+          <p class="section-sub"><strong>Pago único · Garantía sin riesgo.</strong> Si el expediente no revela una ventaja medible, te devolvemos el 100%.</p>
+          <a class="btn btn-secondary btn-lg" id="expressWa" href="https://wa.me/523344060525?text=Quiero%20consultar%20Express%20Hoy" target="_blank" rel="noopener noreferrer">Consultar Express por WhatsApp</a>
         </div>
       </div>
     </section>
@@ -1589,20 +976,26 @@
           </div>
 
           <div class="faq-list">
+            <details class="faq-item" id="privacidad">
+              <summary>¿Qué pasa con mis datos?<span class="faq-plus" aria-hidden="true">+</span></summary>
+              <div class="faq-body">Los Infiltrados usa tu contacto y datos comerciales para responder, investigar fuentes públicas y preparar lo solicitado. WhatsApp procesa el chat, ElevenLabs genera el audio a partir del guion y Stripe gestiona los cobros. Evita incluir contraseñas, datos de clientes o tarjetas. Puedes pedir acceso, corrección o eliminación en <a href="mailto:hola@losinfiltrados.com">hola@losinfiltrados.com</a>.
+              <p class="form-note">Con tu permiso, Meta recibe eventos de visita, reproducción y clic. Puedes cambiar tu decisión aquí.</p>
+              <label><input type="checkbox" id="analytics"> Permitir medición de anuncios con Meta</label></div>
+            </details>
             <details class="faq-item">
               <summary>
-                <span>¿Es legal y necesito dar accesos a mis cuentas?</span>
+                <span>¿Qué pueden comprobar sin mis contraseñas?</span>
                 <span class="faq-plus" aria-hidden="true">+</span>
               </summary>
-              <div class="faq-body">100% legal y público. Auditamos Meta Ads Library, Google MXN, webs y reseñas públicas. Cero accesos y cero software.</div>
+              <div class="faq-body">Revisamos páginas, reseñas y anuncios públicos. Podemos ver desde cuándo aparece un anuncio. Solo el anunciante conoce sus ventas y su rentabilidad.</div>
             </details>
 
             <details class="faq-item">
               <summary>
-                <span>¿Sirve para mi industria y mi ciudad?</span>
+                <span>¿Y si no tengo sitio web?</span>
                 <span class="faq-plus" aria-hidden="true">+</span>
               </summary>
-              <div class="faq-body">Sí. Configuramos el radar sobre los rivales exactos que elijas en tu ciudad: inmobiliarias, solar, clínicas, B2B o agencias.</div>
+              <div class="faq-body">Podemos empezar con tu perfil público, Google Maps o Instagram. Si faltan datos, te diremos qué necesitamos para revisar el caso.</div>
             </details>
 
             <details class="faq-item">
@@ -1610,7 +1003,7 @@
                 <span>¿Cómo funciona la Garantía sin riesgo?</span>
                 <span class="faq-plus" aria-hidden="true">+</span>
               </summary>
-              <div class="faq-body">Cancela en 1 clic, sin plazos forzosos. Si tu primer expediente no revela ventaja medible, devolvemos el 100%.</div>
+              <div class="faq-body">Si tu expediente no revela una ventaja medible, solicita la devolución del 100% en el mismo chat. Si después activas el radar continuo, acreditamos el pago de Express al primer mes.</div>
             </details>
           </div>
         </div>
@@ -1624,15 +1017,15 @@
     <div class="container footer-inner">
       <a href="#" class="brand-lock" aria-label="Los Infiltrados .ai">
         <svg width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect x="4" y="4" width="56" height="56" rx="13" stroke="#F4F5F7" stroke-width="4.2"/>
-          <path d="M45.91 37.62 A15 15 0 0 1 37.62 45.91" stroke="#F4F5F7" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M26.38 45.91 A15 15 0 0 1 18.09 37.62" stroke="#F4F5F7" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M18.09 26.38 A15 15 0 0 1 26.38 18.09" stroke="#F4F5F7" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M37.62 18.09 A15 15 0 0 1 45.91 26.38" stroke="#F4F5F7" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="32" y1="10.5" x2="32" y2="20.5" stroke="#F4F5F7" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="32" y1="43.5" x2="32" y2="53.5" stroke="#F4F5F7" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="10.5" y1="32" x2="20.5" y2="32" stroke="#F4F5F7" stroke-width="3.2" stroke-linecap="round"/>
-          <line x1="43.5" y1="32" x2="53.5" y2="32" stroke="#F4F5F7" stroke-width="3.2" stroke-linecap="round"/>
+          <rect x="4" y="4" width="56" height="56" rx="13" stroke="#F5F6F7" stroke-width="4.2"/>
+          <path d="M45.91 37.62 A15 15 0 0 1 37.62 45.91" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M26.38 45.91 A15 15 0 0 1 18.09 37.62" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M18.09 26.38 A15 15 0 0 1 26.38 18.09" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M37.62 18.09 A15 15 0 0 1 45.91 26.38" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="32" y1="10.5" x2="32" y2="20.5" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="32" y1="43.5" x2="32" y2="53.5" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="10.5" y1="32" x2="20.5" y2="32" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="43.5" y1="32" x2="53.5" y2="32" stroke="#F5F6F7" stroke-width="3.2" stroke-linecap="round"/>
           <circle cx="32" cy="32" r="6.8" fill="#FF4D1C"/>
         </svg>
         <span class="brand-word">LOS INFILTRADOS</span>
@@ -1641,76 +1034,51 @@
 
       <div class="footer-links">
         <a href="mailto:hola@losinfiltrados.com">hola@losinfiltrados.com</a>
-        <a href="https://wa.me/523344060525" target="_blank" rel="noopener noreferrer">+52 33 4406 0525</a>
+        <a id="footerWa" href="https://wa.me/523344060525" target="_blank" rel="noopener noreferrer">+52 33 4406 0525</a>
         <a href="https://instagram.com/losinfiltrados.ai" target="_blank" rel="noopener noreferrer">@losinfiltrados.ai</a>
       </div>
     </div>
   </footer>
 
-  <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada del expediente">
-    <div class="lightbox-box">
-      <div class="lightbox-bar">
-        <span id="lightboxTitle">PÁGINA 01 / 04</span>
-        <div class="lightbox-controls">
-          <button type="button" class="lb-btn" id="lbPrev" aria-label="Página anterior">←</button>
-          <button type="button" class="lb-btn" id="lbNext" aria-label="Página siguiente">→</button>
-          <button type="button" class="lb-btn" id="lbClose">Cerrar</button>
-        </div>
-      </div>
-      <div class="lightbox-stage">
-        <img class="lightbox-img" id="lightboxImg" src="./assets/demo/page-1.png" alt="Página ampliada del expediente" />
-      </div>
-    </div>
-  </div>
-
   <script>
     const WHATSAPP_NUMBER = '523344060525';
-    const PAYMENT_LINKS = {
-      express39: 'https://buy.stripe.com/dRm3cvdvR9Fv9dI7as8IU05',
-      express58: 'https://buy.stripe.com/28E9AT0J5eZP75AamE8IU07',
-      fundador99: 'https://buy.stripe.com/aFaaEXbnJ6tj4Xs52k8IU02',
-      pro249: 'https://buy.stripe.com/9B67sLdvRdVL89E8ew8IU03',
-      agencia399: 'https://buy.stripe.com/eVqdR93VheZP3TobqI8IU00'
-    };
-
     (function () {
-      const params = new URLSearchParams(window.location.search);
-
-      /* 1. POST-PAYMENT ONBOARDING BANNER (?pago=ok) + PURCHASE PIXEL */
+      const params = new URLSearchParams(location.search);
+      const source = params.get('utm_source') === 'meta' ? 'META' :
+        params.get('utm_source') === 'socio' ? 'SOCIO' : 'WEB';
+      const analytics = document.getElementById('analytics');
+      analytics.checked = Boolean(window.fbq);
+      analytics.addEventListener('change', () => {
+        try { localStorage.setItem('li_metrics', analytics.checked ? 'yes' : 'no'); } catch {}
+        if (analytics.checked) {
+          enableMetrics();
+          window.fbq('consent','grant');
+        } else if (window.fbq) window.fbq('consent','revoke');
+      });
+      function track(name, placement) {
+        if (analytics.checked && window.fbq) window.fbq('trackCustom',name,{placement, source});
+      }
+      function wa(text, placement) {
+        return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' +
+          encodeURIComponent(text + '\n[LI4-' + source + '-' + placement + ']');
+      }
+      function direct(link, text, placement) {
+        link.href = wa(text, placement);
+        link.addEventListener('click', () => track('WhatsAppClick',placement));
+      }
+      direct(document.getElementById('heroDirectWa'),'Hola, quiero la revisión gratis de mi negocio.', 'HERO');
+      direct(document.getElementById('footerWa'),'Hola, quiero información sobre la revisión gratis.', 'PIE');
+      direct(document.getElementById('expressWa'),'Me interesa Express Hoy por $39 USD. ¿Qué revisarían en mi negocio?', 'EXPRESS');
+      // A redirect is only navigation. Payment is reconciled privately with Stripe.
       if (params.get('pago') === 'ok') {
-        const paidPlan = params.get('plan') || 'suscripcion';
-        const valMap = { express39: 39, express58: 58, fundador99: 99, pro249: 249, agencia399: 399 };
         const bar = document.createElement('div');
         bar.className = 'pago-banner';
-        bar.innerHTML =
-          'Pago confirmado ✓ — Mándanos tus rivales y ciudad ahora mismo: ' +
-          '<a href="https://wa.me/' + WHATSAPP_NUMBER + '?text=' +
-          encodeURIComponent('Hola Los Infiltrados, acabo de completar mi pago (' + paidPlan + ') y aquí van mis competidores y ciudad:') +
-          '">Completar onboarding por WhatsApp →</a>';
+        bar.textContent = 'Verificaremos el estado de tu pago en Stripe. ';
+        const link = document.createElement('a');
+        link.textContent = 'Consultar por WhatsApp';
+        direct(link,'Hola, quiero consultar el estado de mi pago.', 'PAGO');
+        bar.append(link);
         document.body.prepend(bar);
-        if (typeof window.fbq === 'function') {
-          window.fbq('track', 'Purchase', {
-            currency: 'USD',
-            value: valMap[paidPlan] || 99,
-            content_name: paidPlan
-          });
-        }
-      }
-
-      /* 2. DYNAMIC UTM H1 ADAPTATION */
-      const utm = (params.get('utm_campaign') || '').toLowerCase();
-      const H1_MAP = [
-        { key: 'inmo', text: 'Escucha qué anuncio vende más propiedades en tu plaza.' },
-        { key: 'solar', text: 'Escucha cómo tu competencia solar consigue clics 10× más baratos.' },
-        { key: 'clinicas', text: 'Escucha qué anuncio lleva meses llenando la agenda rival.' },
-        { key: 'b2b', text: 'Escucha dónde fuga dinero tu negocio (y tus rivales cobran).' },
-        { key: 'drama', text: 'El audio de 3 min que acaba con los reportes vacíos.' }
-      ];
-      const heroH1 = document.getElementById('heroH1');
-      if (utm && heroH1) {
-        const hit = H1_MAP.find((item) => utm.includes(item.key));
-        if (hit) heroH1.textContent = hit.text;
       }
 
       /* 3. WHATSAPP VOICE NOTE INTERACTIVE PLAYER */
@@ -1723,7 +1091,7 @@
       const speedBtn = document.getElementById('speedBtn');
       const promptLabel = document.getElementById('waPromptLabel');
       const waWave = document.getElementById('waWave');
-      const chapterBtns = Array.from(document.querySelectorAll('.wa-chapter'));
+
 
       const BAR_HEIGHTS = [
         30, 52, 40, 76, 92, 58, 44, 84, 68, 36,
@@ -1753,12 +1121,12 @@
         waCard.classList.toggle('is-playing', playing);
         playIcon.style.display = playing ? 'none' : 'block';
         pauseIcon.style.display = playing ? 'block' : 'none';
-        playBtn.setAttribute('aria-label', playing ? 'Pausar audio' : 'Reproducir audio real');
-        promptLabel.textContent = playing ? 'Reproduciendo audio real...' : '▶ Escucha 30 seg de un audio real';
+        playBtn.setAttribute('aria-label', playing ? 'Pausar audio' : 'Reproducir ejemplo');
+        promptLabel.textContent = playing ? 'Reproduciendo…' : 'Escucha el ejemplo';
       }
 
       function updateAudioUI() {
-        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 185;
+        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 33;
         const cur = audio.currentTime || 0;
         const pct = Math.min(1, cur / dur);
         const playedCount = Math.round(pct * bars.length);
@@ -1768,24 +1136,16 @@
           b.classList.toggle('is-current', i === Math.max(0, playedCount - 1) && !audio.paused);
         });
 
-        timerEl.textContent = fmt(cur) + ' / ' + fmt(dur);
+        timerEl.textContent = fmt(cur) + ' / ' + fmt(Math.round(dur));
         waWave.setAttribute('aria-valuenow', String(Math.round(pct * 100)));
 
-        let activeSeek = 0;
-        chapterBtns.forEach((btn) => {
-          const t = Number(btn.getAttribute('data-seek'));
-          if (cur >= t - 0.5) activeSeek = t;
-        });
-        chapterBtns.forEach((btn) => {
-          btn.classList.toggle('is-active', Number(btn.getAttribute('data-seek')) === activeSeek);
-        });
       }
 
       let audioViewTracked = false;
       function trackAudioView() {
         if (audioViewTracked) return;
         audioViewTracked = true;
-        if (typeof window.fbq === 'function') {
+        if (analytics.checked && typeof window.fbq === 'function') {
           window.fbq('track', 'ViewContent', { content_name: 'Hero Audio Play' });
         }
       }
@@ -1795,7 +1155,7 @@
           audio.play().then(() => {
             setPlayingState(true);
             trackAudioView();
-          }).catch(() => {});
+          }).catch(() => { promptLabel.textContent = 'Audio no disponible. Lee el ejemplo abajo.'; });
         } else {
           audio.pause();
           setPlayingState(false);
@@ -1820,7 +1180,7 @@
 
       waWave.addEventListener('click', (e) => {
         const rect = waWave.getBoundingClientRect();
-        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 185;
+        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 33;
         const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
         audio.currentTime = ratio * dur;
         updateAudioUI();
@@ -1828,7 +1188,7 @@
       });
 
       waWave.addEventListener('keydown', (e) => {
-        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 185;
+        const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 33;
         if (e.key === 'ArrowRight') {
           audio.currentTime = Math.min(dur, audio.currentTime + 10);
           updateAudioUI();
@@ -1841,127 +1201,22 @@
         }
       });
 
-      chapterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = Number(btn.getAttribute('data-seek')) || 0;
-          const seekAndPlay = () => {
-            audio.currentTime = target;
-            updateAudioUI();
-            audio.play().then(() => {
-              setPlayingState(true);
-              trackAudioView();
-            }).catch(() => {});
-          };
-          if (audio.readyState >= 1) seekAndPlay();
-          else {
-            audio.addEventListener('loadedmetadata', seekAndPlay, { once: true });
-            audio.load();
-          }
-        });
-      });
-
-      /* 4. EXPEDIENTE GALLERY LIGHTBOX */
-      const PAGES = {
-        1: { src: './assets/demo/page-1.png', label: '01 / 04 · RADAR DE ANUNCIOS' },
-        2: { src: './assets/demo/page-2.png', label: '02 / 04 · ANUNCIOS GANADORES' },
-        3: { src: './assets/demo/page-3.png', label: '03 / 04 · ARBITRAJE GOOGLE MXN' },
-        4: { src: './assets/demo/page-4.png', label: '04 / 04 · 5 JUGADAS CONCRETAS' }
-      };
-      let currentPage = 1;
-      const lightbox = document.getElementById('lightbox');
-      const lightboxImg = document.getElementById('lightboxImg');
-      const lightboxTitle = document.getElementById('lightboxTitle');
-
-      function showLightboxPage(n) {
-        currentPage = n;
-        const p = PAGES[n];
-        if (!p) return;
-        lightboxImg.src = p.src;
-        lightboxTitle.textContent = p.label;
-      }
-      function openLightbox(n) {
-        showLightboxPage(n);
-        lightbox.classList.add('is-open');
-        document.body.style.overflow = 'hidden';
-        if (typeof window.fbq === 'function') {
-          window.fbq('track', 'ViewContent', { content_name: 'Expediente Page ' + n });
-        }
-      }
-      function closeLightbox() {
-        lightbox.classList.remove('is-open');
-        document.body.style.overflow = '';
-      }
-
-      document.querySelectorAll('.page-tile').forEach((tile) => {
-        tile.addEventListener('click', () => openLightbox(Number(tile.getAttribute('data-page'))));
-      });
-      document.getElementById('lbPrev').addEventListener('click', () => showLightboxPage(currentPage > 1 ? currentPage - 1 : 4));
-      document.getElementById('lbNext').addEventListener('click', () => showLightboxPage(currentPage < 4 ? currentPage + 1 : 1));
-      document.getElementById('lbClose').addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-      document.addEventListener('keydown', (e) => {
-        if (!lightbox.classList.contains('is-open')) return;
-        if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowLeft') showLightboxPage(currentPage > 1 ? currentPage - 1 : 4);
-        if (e.key === 'ArrowRight') showLightboxPage(currentPage < 4 ? currentPage + 1 : 1);
-      });
-
-      /* 5. ULTRA-LOW-FRICTION 3-REQUIRED-FIELD WHATSAPP FORM + 1-TAP WA + LEAD PIXEL */
       const demoForm = document.getElementById('demoForm');
       const confirmBox = document.getElementById('confirmBox');
       const confirmPreview = document.getElementById('confirmPreview');
       const waLaunchBtn = document.getElementById('waLaunchBtn');
       const editFormBtn = document.getElementById('editFormBtn');
-      const directWaBtn = document.getElementById('directWaBtn');
-      const heroDirectWa = document.getElementById('heroDirectWa');
-      const toggleOptionalBtn = document.getElementById('toggleOptionalBtn');
-      const optionalFields = document.getElementById('optionalFields');
       const REQUIRED_FIELDS = ['negocio', 'ciudad'];
-
-      if (toggleOptionalBtn && optionalFields) {
-        toggleOptionalBtn.addEventListener('click', () => {
-          const open = optionalFields.style.display === 'none';
-          optionalFields.style.display = open ? 'block' : 'none';
-          toggleOptionalBtn.setAttribute('aria-expanded', String(open));
-          toggleOptionalBtn.textContent = open
-            ? '− Ocultar campos opcionales'
-            : '+ Agregar más rivales, giro o tu nombre (opcional)';
-        });
-      }
-
-      if (heroDirectWa) {
-        heroDirectWa.addEventListener('click', () => {
-          if (typeof window.fbq === 'function') {
-            window.fbq('track', 'Lead', { content_name: 'Hero WhatsApp 1-Clic' });
-          }
-        });
-      }
-
-      if (directWaBtn) {
-        directWaBtn.addEventListener('click', () => {
-          if (typeof window.fbq === 'function') {
-            window.fbq('track', 'Lead', { content_name: 'WhatsApp 1-Clic Directo' });
-          }
-        });
-      }
 
       REQUIRED_FIELDS.forEach((id) => {
         const input = document.getElementById(id);
         if (input) {
           input.addEventListener('input', () => {
             const wrap = demoForm.querySelector('[data-field="' + id + '"]');
-            if (wrap && input.value.trim()) wrap.classList.remove('has-error');
+            if (wrap && input.value.trim()) { wrap.classList.remove('has-error'); input.removeAttribute('aria-invalid'); }
           });
         }
       });
-      const comp1El = document.getElementById('comp1');
-      if (comp1El) {
-        comp1El.addEventListener('input', () => {
-          const wrap = demoForm.querySelector('[data-field="competidores"]');
-          if (wrap && comp1El.value.trim()) wrap.classList.remove('has-error');
-        });
-      }
-
       demoForm.addEventListener('submit', (e) => {
         e.preventDefault();
         let valid = true;
@@ -1971,6 +1226,7 @@
           const input = document.getElementById(id);
           const wrap = demoForm.querySelector('[data-field="' + id + '"]');
           const ok = input && input.value.trim().length > 0;
+          input.setAttribute("aria-invalid", String(!ok));
           if (wrap) wrap.classList.toggle('has-error', !ok);
           if (!ok) {
             valid = false;
@@ -1978,42 +1234,21 @@
           }
         });
 
-        const comp1Val = comp1El ? comp1El.value.trim() : '';
-        const compWrap = demoForm.querySelector('[data-field="competidores"]');
-        if (compWrap) compWrap.classList.toggle('has-error', !comp1Val);
-        if (!comp1Val) {
-          valid = false;
-          if (!firstInvalid && comp1El) firstInvalid = comp1El;
-        }
-
         if (!valid) {
           if (firstInvalid) firstInvalid.focus();
           return;
         }
 
-        const nombreVal = (document.getElementById('nombre')?.value || '').trim();
-        const subnichoVal = (document.getElementById('subnicho')?.value || '').trim();
-        const comp2Val = (document.getElementById('comp2')?.value || '').trim();
-        const comp3Val = (document.getElementById('comp3')?.value || '').trim();
-
-        const lines = [
-          'Hola Los Infiltrados, quiero mi audio + expediente gratis:',
-          '',
-          '• Mi negocio: ' + document.getElementById('negocio').value.trim(),
-          '• Ciudad: ' + document.getElementById('ciudad').value.trim(),
-          '• Competidor 1: ' + comp1Val
-        ];
-        if (comp2Val) lines.push('• Competidor 2: ' + comp2Val);
-        if (comp3Val) lines.push('• Competidor 3: ' + comp3Val);
-        if (subnichoVal) lines.push('• Giro y sub-nicho: ' + subnichoVal);
-        if (nombreVal) lines.push('• Mi nombre: ' + nombreVal);
-        const msg = lines.join('\n');
-
-        if (typeof window.fbq === 'function') {
-          window.fbq('track', 'Lead', { content_name: 'Audio Demo Gratis' });
+        const lines = ['Hola, quiero mi revisión gratis.',
+          'Negocio: ' + document.getElementById('negocio').value.trim(),
+          'Ciudad: ' + document.getElementById('ciudad').value.trim()];
+        for (const [id, label] of [['pagina','Página'],['comp1','Competidor']]) {
+          const field = document.getElementById(id).value.trim();
+          if (field) lines.push(label + ': ' + field);
         }
-
-        const waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
+        const msg = lines.join('\n');
+        const waUrl = wa(msg, 'FORM');
+        track('WhatsAppClick','FORM');
         confirmPreview.textContent = msg;
         waLaunchBtn.href = waUrl;
         demoForm.style.display = 'none';
@@ -2031,47 +1266,14 @@
 
       /* 6. 1-CLICK SHARE TO PARTNER / DIRECTOR */
       document.getElementById('shareBossBtn').addEventListener('click', () => {
-        const shareText = [
-          'Escucha esto (https://losinfiltrados.com) — te mandan por WhatsApp un audio de 3 min + PDF sobre fugas de tu negocio y qué le vende a tu competencia.',
-          'Te regalan el primero gratis con 3 rivales, sin accesos ni tarjeta. ¿Lo probamos?'
-        ].join('\n\n');
+        const shareText = '¿Probamos esto? Revisan gratis el camino de nuestra página a WhatsApp. https://losinfiltrados.com/?utm_source=socio';
+        track('ShareClick','SOCIO');
         window.open('https://wa.me/?text=' + encodeURIComponent(shareText), '_blank', 'noopener,noreferrer');
       });
-
-      /* 7. EDEN ORDER BUMP ($39 -> $58) + INITIATECHECKOUT PIXEL */
-      const bumpCheck = document.getElementById('orderBumpCheck');
-      const expressBtn = document.getElementById('expressStripeBtn');
-      const expressPrice = document.getElementById('expressPrice');
-
-      bumpCheck.addEventListener('change', () => {
-        if (bumpCheck.checked) {
-          expressPrice.textContent = '$58';
-          expressBtn.href = PAYMENT_LINKS.express58;
-          expressBtn.textContent = 'Pedir Express + Playbook ($58) →';
-          expressBtn.setAttribute('data-stripe-plan', 'Express Hoy + Playbook de Juntas');
-          expressBtn.setAttribute('data-stripe-value', '58');
-        } else {
-          expressPrice.textContent = '$39';
-          expressBtn.href = PAYMENT_LINKS.express39;
-          expressBtn.textContent = 'Pedir Express ($39) →';
-          expressBtn.setAttribute('data-stripe-plan', 'Express Hoy');
-          expressBtn.setAttribute('data-stripe-value', '39');
-        }
+      document.querySelectorAll('a[href="#privacidad"]').forEach(link => {
+        link.addEventListener('click', () => { document.getElementById('privacidad').open = true; });
       });
-
-      document.querySelectorAll('[data-stripe-plan]').forEach((link) => {
-        link.addEventListener('click', () => {
-          const planName = link.getAttribute('data-stripe-plan');
-          const value = Number(link.getAttribute('data-stripe-value')) || 0;
-          if (typeof window.fbq === 'function') {
-            window.fbq('track', 'InitiateCheckout', {
-              value: value,
-              currency: 'USD',
-              content_name: planName
-            });
-          }
-        });
-      });
+      if (location.hash === '#privacidad') document.getElementById('privacidad').open = true;
 
       /* 8. HERO CTA FOCUS ON FORM */
       document.getElementById('heroCta').addEventListener('click', () => {
