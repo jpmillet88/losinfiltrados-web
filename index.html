@@ -1152,11 +1152,12 @@
 
       function togglePlay() {
         if (audio.paused) {
-          // El audio baja hasta este toque: el botón responde ya y, si la red falló antes, reintenta.
+          // El audio se descarga con este toque: el botón responde ya y, si la red falló antes, reintenta.
           if (audio.error) { audio.load(); audio.playbackRate = SPEEDS[speedIdx]; }
           setPlayingState(true);
           promptLabel.textContent = 'Escucha el ejemplo'; // cambia cuando de verdad suena
           audio.play().then(() => {
+            if (audio.paused) return; // pausó justo al arrancar
             promptLabel.textContent = 'Reproduciendo…';
             trackAudioView();
           }).catch((err) => {
