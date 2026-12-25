@@ -885,7 +885,7 @@
             </div>
 
             <details><summary>Leer el ejemplo</summary><p>Imagina que tienes una inmobiliaria en Mérida. Una persona ve tu anuncio de un departamento, entra a la ficha y toca el botón de WhatsApp. El chat se abre, pero el mensaje solo dice «quiero información». Tu asesor tiene que preguntar de nuevo qué propiedad le interesa. Prueba este cambio. Incluye en el mensaje el nombre del desarrollo, el modelo y una pregunta concreta. Por ejemplo, «me interesa el departamento de dos recámaras en Temozón. ¿Puedo visitarlo mañana?». Esta semana cuenta cuántas conversaciones terminan en una visita. Así sabrás si el cambio te funcionó.</p></details>
-            <audio id="demoAudio" preload="metadata" src="./assets/demo/ejemplo-v4.mp3"></audio>
+            <audio id="demoAudio" preload="none" src="./assets/demo/ejemplo-v4.mp3"></audio>
           </div>
 
           <div class="hero-cta-wrap">
@@ -1152,10 +1152,20 @@
 
       function togglePlay() {
         if (audio.paused) {
+          // El audio se descarga con este toque: el botón responde ya y, si la red falló antes, reintenta.
+          if (audio.error) { audio.load(); audio.playbackRate = SPEEDS[speedIdx]; }
+          setPlayingState(true);
+          promptLabel.textContent = 'Escucha el ejemplo'; // cambia cuando de verdad suena
           audio.play().then(() => {
-            setPlayingState(true);
+            if (audio.paused) return; // pausó justo al arrancar
+            promptLabel.textContent = 'Reproduciendo…';
             trackAudioView();
-          }).catch(() => { promptLabel.textContent = 'Audio no disponible. Lee el ejemplo abajo.'; });
+          }).catch((err) => {
+            if (err.name === 'AbortError') return; // pausó mientras cargaba
+            audio.pause();
+            setPlayingState(false);
+            promptLabel.textContent = 'Audio no disponible. Lee el ejemplo abajo.';
+          });
         } else {
           audio.pause();
           setPlayingState(false);
